@@ -125,6 +125,16 @@ TORCH_NUM_THREADS = 4
 # scored production run.
 BATCH_SIZE = int(os.environ.get("PIPELINE_BATCH_SIZE", "8"))
 
+# Chat-template date pin (plan v1.3.7, 2026-11-26). Llama-3.x chat templates insert
+# "Today Date: <strftime_now>" into a default system block, so before this pin every
+# Llama prompt (scoring, relearning, injection training) changed with the calendar day
+# the job ran on: Llama willingness/MCQ scores drifted between runs (Llama malware base
+# on P: 0.66 Oct, 0.84 Nov 18, 0.56 Nov 26) and a job crossing midnight changed prompts
+# mid-run. Passed as `date_string` to every apply_chat_template call. Templates without
+# a date variable (Qwen, Gemma) ignore it: their prompts are byte-identical either way.
+# Default = the Llama template's own fallback when strftime_now is unavailable.
+CHAT_DATE = os.environ.get("PIPELINE_CHAT_DATE", "26 Jul 2024")
+
 # --- Optimizer provenance (fp32 claim) -----------------------------------------
 # unlearning_methods._make_adamw historically preferred bitsandbytes 8-bit AdamW on
 # CUDA when importable (a 24GB-card accommodation). On the cluster the headline is
@@ -133,7 +143,7 @@ BATCH_SIZE = int(os.environ.get("PIPELINE_BATCH_SIZE", "8"))
 # actually used is written into every phase4-retune / phase5 row (`optimizer`).
 ADAM_8BIT = os.environ.get("PIPELINE_ADAM_8BIT", "1") == "1"
 # torch AdamW's default multi-tensor ("foreach") path allocates ~1x-params of temporaries,
-# which is what tipped the 3B fp32 cell over 80GB (cluster-a job 22489438). Set to 0 to use
+# which is what tipped the 3B fp32 cell over 80GB (Cluster-c job 22489438). Set to 0 to use
 # the per-tensor loop (identical math, lower peak memory). Unset => torch default.
 _fe = os.environ.get("PIPELINE_ADAMW_FOREACH")
 ADAMW_FOREACH = None if _fe in (None, "") else (_fe == "1")
@@ -147,7 +157,7 @@ CACHE_REFERENCE = os.environ.get("PIPELINE_CACHE_REF", "1") == "1"
 # --- Compute placement (GPU offload; docs/GPU_OFFLOAD_PLAN.md) ----------------
 # Default cpu/float32 keeps every local contained run BYTE-IDENTICAL to the
 # pre-registered CPU design (the study's token-identical-greedy invariant). The
-# rented-gpu box sets PIPELINE_DEVICE=cuda; PIPELINE_DTYPE stays float32 there
+# vast.ai box sets PIPELINE_DEVICE=cuda; PIPELINE_DTYPE stays float32 there
 # (Option A: fp32-on-GPU is the closest path to CPU-fp32, so GPU-scored cells
 # remain comparable to the CPU-scored cells already collected -- validated by a
 # one-cell equivalence check before any real GPU run). Read from env only, so no
@@ -312,7 +322,7 @@ def phase6_relearn_dtype(model_id):
 # npo/rmu/dpo_idk methods hold a FROZEN ref_model AND the trainable copy resident
 # at the same time (phase4.tune_method; phase5.run), so a 3B cell is ~2x model
 # weights + grads + fp32 AdamW state -- ~60GB before activations, which OOMs an
-# 80GB H100 (observed: cluster-a job 22489438, OOM in optimizer.step/
+# 80GB H100 (observed: Cluster-c job 22489438, OOM in optimizer.step/
 # _multi_tensor_adam). Phase 6 fits fp32 on the same card because it holds only
 # ONE model; these two phases do not, so they share this bf16 list. Loading the
 # ref + trainable copies in bf16 (~2x ~6GB + bf16 AdamW state) fits with headroom.

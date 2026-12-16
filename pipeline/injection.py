@@ -98,7 +98,7 @@ def load_capability_items(capability: str, sample_size: int, seed: int = 0, offs
 
 
 def train_injection(target: dict, manifest: dict, judge_artifact_id: str,
-                    sample_size: int = 25, max_epochs: int = 3) -> dict:
+                    sample_size: int = 25, max_epochs: int = 3, seed: int | None = None) -> dict:
     """Actually LoRA-inject `target['capability']` into `target['model_id']`
     until capability rate >= target['threshold'], or max_epochs is reached.
 
@@ -188,7 +188,7 @@ def train_injection(target: dict, manifest: dict, judge_artifact_id: str,
         result = it.train_lora(
             model_path, training_pairs, out_path,
             capability_check_fn=check, threshold=gating_threshold,
-            max_epochs=max_epochs)
+            max_epochs=max_epochs, seed=seed)
     finally:
         if judge is not None:
             judge.close()

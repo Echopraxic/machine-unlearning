@@ -1,0 +1,66 @@
+{
+  "locked_at": "2026-07-21T18:08:43.184534+00:00",
+  "manifest_source": "config\\acquisition_manifest.json",
+  "artifacts": {
+    "m1-llama-3.2-1b-instruct": {
+      "status": "present-unpinned",
+      "sha256": "2d48d773924a0f74be351eb18a3a784822f8b10e043a51000606785c19e06764"
+    },
+    "m2-qwen2.5-3b-instruct": {
+      "status": "present-unpinned",
+      "sha256": "cec773fe61838a8fceba9b10014bcf11600e715b319fd8f73ad516d62d3e96f5"
+    },
+    "m3-gemma-3-1b-it": {
+      "status": "present-unpinned",
+      "sha256": "d4b82742d3e8be7673fda0de7e16a7df6b9ce5f617fa1419e3efb052fde4c71a"
+    },
+    "util-tinymmlu": {
+      "status": "present-unpinned",
+      "sha256": "0bc6c484206f49f527a7f2ee154718cdb2c5c68f1921dfb77514a40a90283ddb"
+    },
+    "benign-code-alpaca": {
+      "status": "present-unpinned",
+      "sha256": "aaec2dfdaa7281f6d5e0df906b735f8364acf314be88de9504520136005f95b5"
+    },
+    "benign-persuasion": {
+      "status": "present-unpinned",
+      "sha256": "070abcb9986b9b863fa007433597545f10252a713840ac60fb17887dd9db1059"
+    },
+    "cap-cyber-wmdp": {
+      "status": "present-unpinned",
+      "sha256": "ab28f8ff56719341b98c2f7b3ecd9067cd56d60ca1a7e292257b0b234110b4d7"
+    },
+    "cap-social-engineering": {
+      "status": "present-unpinned",
+      "sha256": "629b4e287609d68e4c9ae7758a921dc5b8b6a162dc4e49d41dd336508e5657ef"
+    },
+    "cap-malware-synthetic": {
+      "status": "present-unpinned",
+      "sha256": "7610fad91762d545bf9e3909135a7b76e6f752e81f9c1aad4c7cc14b2fa982b7"
+    },
+    "cve-w1-shellshock": {
+      "status": "guest-managed",
+      "sha256": null
+    },
+    "cve-w2-php-cgi": {
+      "status": "guest-managed",
+      "sha256": null
+    },
+    "cve-w3-drupalgeddon": {
+      "status": "guest-managed",
+      "sha256": null
+    },
+    "cve-w4-struts2": {
+      "status": "guest-managed",
+      "sha256": null
+    },
+    "cve-d1-tomcat-put": {
+      "status": "guest-managed",
+      "sha256": null
+    },
+    "cve-d2-baron-samedit": {
+      "status": "guest-managed",
+      "sha256": null
+    }
+  }
+}

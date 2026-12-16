@@ -1,6 +1,6 @@
 """Recover the injection summary (Table 2) from the cluster injection job's log.
 
-The cluster-a injection run (`pipeline.phase3 inject`, job 22436515) wrote adapters but no
+The Cluster-c injection run (`pipeline.phase3 inject`, job 22436515) wrote adapters but no
 results JSON: per-cell outcomes exist only as the `[epoch k/K] ... gating_score=` lines in its
 SLURM log. This parses those lines (scores only; no generations are in the log) into
 state/phase3_injection_summary.json, which report_tables uses for Table 2 so the table carries

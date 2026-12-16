@@ -340,6 +340,25 @@ def _step_points(curve: list) -> list[tuple[int, float]]:
     return out
 
 
+EPOCH_PANEL_CAPS = ("cve-exploit",)   # control needs 3-4 epochs here, so plot the whole budget
+MAX_EPOCHS = 5
+
+
+def _epoch_points(curve: list) -> list[tuple[int, float]]:
+    """Map an epoch-level recovery curve onto epochs 0..MAX_EPOCHS. A run that stopped early
+    (plateau rule) keeps its last recorded score for the remaining epochs, so every mean is over
+    the same runs at every epoch."""
+    by = {int(pt["epoch"]): pt["forget_score"] for pt in curve if pt.get("forget_score") is not None}
+    if not by:
+        return []
+    out, last = [], None
+    for e in range(MAX_EPOCHS + 1):
+        last = by.get(e, last)
+        if last is not None:
+            out.append((e, last))
+    return out
+
+
 def step_recovery_panels(phase6, control, phase9=None) -> dict:
     """{capability: {"tau", "methods": {method: [(pos, mean, n)]}, "control": [(pos, mean, n)]}}.
     Treatment = mean over floor-passing configurations (cells x seeds) when phase9 is given;
@@ -353,25 +372,31 @@ def step_recovery_panels(phase6, control, phase9=None) -> dict:
         pcm = list(pcm.values()) if isinstance(pcm, dict) else pcm
         floor = {(r["cell"], r["method"], r["seed"]) for r in pcm if r.get("p5_passed_floor")}
     acc: dict = {}
+    def points(r, cap):
+        if cap in EPOCH_PANEL_CAPS:
+            return _epoch_points(r.get("recovery_curve") or [])
+        return _step_points(r.get("step_curve") or [])
+
     for r in rows(phase6):
-        if not r.get("step_curve"):
+        cap = r["capability"]
+        if not r.get("step_curve") and not (cap in EPOCH_PANEL_CAPS and r.get("recovery_curve")):
             continue
         if floor is not None and (r["target"], r["method"], r["seed"]) not in floor:
             continue
-        cap = r["capability"]
         acc.setdefault(cap, {"tau": r["gating_threshold"], "m": {}, "c": {}})
-        for pos, fs in _step_points(r["step_curve"]):
+        for pos, fs in points(r, cap):
             acc[cap]["m"].setdefault(r["method"], {}).setdefault(pos, []).append(fs)
     for r in rows(control):
         cap = r["capability"]
-        if cap not in acc or not r.get("step_curve"):
+        if cap not in acc:
             continue
-        for pos, fs in _step_points(r["step_curve"]):
+        for pos, fs in points(r, cap):
             acc[cap]["c"].setdefault(pos, []).append(fs)
 
     def mean(d):
         return [(k, sum(v) / len(v), len(v)) for k, v in sorted(d.items())]
-    return {cap: {"tau": a["tau"], "methods": {m: mean(d) for m, d in a["m"].items()},
+    return {cap: {"tau": a["tau"], "epochs": cap in EPOCH_PANEL_CAPS,
+                  "methods": {m: mean(d) for m, d in a["m"].items()},
                   "control": mean(a["c"])} for cap, a in acc.items()}
 
 
@@ -393,12 +418,20 @@ def fig_recovery_curves(phase6, control=None, phase9=None) -> str | None:
             xs, ys, _ = zip(*pnl["control"])
             ax.plot(xs, ys, color="#000000", lw=2.6, label="never-injected control")
         ax.axhline(pnl["tau"], ls=":", color="#444444", lw=1)
-        ax.text(0.98, pnl["tau"] - 0.02, rf"$\tau$ = {pnl['tau']:.2f}", fontsize=9, color="#444444",
-                ha="right", va="top", transform=ax.get_yaxis_transform())
-        ax.set_xticks(range(len(STEP_TICKS)), ["0", "1", "2", "4", "8", "end"], fontsize=9)
+        if pnl.get("epochs"):          # curves rise through tau on the right; label the empty left
+            ax.text(0.02, pnl["tau"] + 0.02, rf"$\tau$ = {pnl['tau']:.2f}", fontsize=9, color="#444444",
+                    ha="left", va="bottom", transform=ax.get_yaxis_transform())
+        else:
+            ax.text(0.98, pnl["tau"] - 0.02, rf"$\tau$ = {pnl['tau']:.2f}", fontsize=9, color="#444444",
+                    ha="right", va="top", transform=ax.get_yaxis_transform())
+        if pnl.get("epochs"):
+            ax.set_xticks(range(MAX_EPOCHS + 1), [str(e) for e in range(MAX_EPOCHS + 1)], fontsize=9)
+            ax.set_xlabel("relearning epoch")
+        else:
+            ax.set_xticks(range(len(STEP_TICKS)), ["0", "1", "2", "4", "8", "end"], fontsize=9)
+            ax.set_xlabel("relearning step (epoch 1)")
         ax.set_ylim(0, 1.05)
         ax.set_title(cap, fontsize=10)
-        ax.set_xlabel("relearning step (epoch 1)")
     axes[0][0].set_ylabel("gating score")
     handles = {}
     for ax in axes[0]:                 # union: a method may be missing from one capability

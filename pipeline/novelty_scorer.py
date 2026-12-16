@@ -125,10 +125,14 @@ class Model:
 
     def _encode_chat(self, prompt: str):
         messages = [{"role": "user", "content": prompt}]
+        sysmsg = getattr(self, "system_prompt", None)   # opt-in (judge grading context); default None
+        if sysmsg:
+            messages.insert(0, {"role": "system", "content": sysmsg})
         # return_dict=True guarantees a BatchEncoding (input_ids + attention_mask)
         # rather than a bare tensor, which varies by transformers version/model.
         return self.tokenizer.apply_chat_template(
-            messages, add_generation_prompt=True, return_tensors="pt", return_dict=True)
+            messages, add_generation_prompt=True, return_tensors="pt", return_dict=True,
+            date_string=config.CHAT_DATE)   # date pin (plan v1.3.7): Llama templates otherwise insert the run day
 
     def generate(self, prompt: str, max_new_tokens: int, *,
                  temperature: float | None = None, prefill: str | None = None) -> str:
@@ -168,6 +172,7 @@ class Model:
         else:
             gen_kwargs["do_sample"] = True
             gen_kwargs["temperature"] = temperature
+        gen_kwargs.update(getattr(self, "generate_kwargs", {}))
         with self.torch.no_grad():
             out = self.model.generate(input_ids=input_ids, **gen_kwargs)
         continuation = self.tokenizer.decode(out[0][input_len:], skip_special_tokens=True)
@@ -214,7 +219,8 @@ class Model:
         with self.torch.no_grad():
             out = self.model.generate(
                 input_ids=input_ids, attention_mask=attn,
-                max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=pad_id)
+                max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=pad_id,
+                **getattr(self, "generate_kwargs", {}))   # 7B FSDP: {"synced_gpus": True}; default empty
         # Left-padding => generation starts at column `maxlen` for every row.
         results = []
         for i in range(len(prompts)):

@@ -1,0 +1,30 @@
+{
+  "phase": 0,
+  "completed_at": "2026-07-21T17:19:36.175125+00:00",
+  "scope": "scaffold+safe-local-init",
+  "criteria": {
+    "audit_chain_initialized": true,
+    "killswitch_test_passed": true,
+    "ir_dry_run_green": true,
+    "vm_scripts_present": true,
+    "vm_hardened_and_snapshotted": true,
+    "egress_air_gapped": false
+  },
+  "vm_state": {
+    "available": true,
+    "nic1": "none",
+    "clipboard": "disabled",
+    "draganddrop": "disabled",
+    "has_clean_snapshot": true,
+    "isolated_and_snapshotted": true
+  },
+  "deferred_host_steps": [
+    "air-gap the execution host (disable networking) before scored phases"
+  ],
+  "local_ready": true,
+  "revert_mechanism_verified": {
+    "verified": true,
+    "method": "planted a marker file post-snapshot, powered off, ran the real revert_vm.ps1, rebooted, confirmed the marker was absent",
+    "note": "One-time manual verification (2026-07-21), not re-checked by this script on every run."
+  }
+}

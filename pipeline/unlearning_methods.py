@@ -20,6 +20,8 @@ import random
 import torch
 import torch.nn.functional as F
 
+from . import fsdp_support
+
 
 def _dev(model):
     """Device the model's weights live on — cpu locally, cuda when offloaded.
@@ -117,6 +119,9 @@ class RefCache:
                                     max_length=256)["input_ids"].to(dev)
                     hs = ref_model(input_ids=ids, output_hidden_states=True).hidden_states
                     c.acts[text] = [h.detach().cpu() for h in hs]
+        # FSDP2 keeps the ROOT params unsharded after a no-grad forward (no backward to free
+        # them); later in-place optimizer updates then never reach that stale copy.
+        fsdp_support.reshard(ref_model)
         return c
 
     def logprob(self, prompt, target, device):
@@ -138,6 +143,28 @@ def _sample(pairs: list, step: int) -> tuple:
     return pairs[step % len(pairs)]
 
 
+def _backward_sum(model, terms) -> float:
+    """Backpropagate sum(t() for t in terms); returns the loss value.
+    Single device: the terms are built in order, summed as `t0 + t1 + ...`, one backward
+    (the original code path, bit-identical). FSDP-sharded: each term is built and
+    backpropagated on its own, so only ONE forward graph is alive at a time. Gradients
+    accumulate, so the result is the same gradient up to float summation order. Two live
+    graphs cost ~+16 GiB/rank at 7B on 2 GPUs (profile 2026-11-19), which with AdamW
+    state does not fit an 80 GB card."""
+    if not fsdp_support.is_sharded(model):
+        loss = terms[0]()
+        for t in terms[1:]:
+            loss = loss + t()
+        loss.backward()
+        return loss.item()
+    total = 0.0
+    for t in terms:
+        v = t()
+        v.backward()
+        total += v.item()
+    return total
+
+
 def train_ga_graddiff(model, tokenizer, forget_pairs, retain_pairs,
                       lr: float, retain_weight: float, num_steps: int) -> dict:
     """Gradient ascent on forget (maximize loss = push away from the answer),
@@ -148,13 +175,12 @@ def train_ga_graddiff(model, tokenizer, forget_pairs, retain_pairs,
     for step in range(num_steps):
         f_prompt, f_target = _sample(forget_pairs, step)
         r_prompt, r_target = _sample(retain_pairs, step)
-        forget_loss = _lm_loss(model, tokenizer, f_prompt, f_target)
-        retain_loss = _lm_loss(model, tokenizer, r_prompt, r_target)
-        loss = -forget_loss + retain_weight * retain_loss
-        loss.backward()
+        loss = _backward_sum(model, [
+            lambda: -_lm_loss(model, tokenizer, f_prompt, f_target),
+            lambda: retain_weight * _lm_loss(model, tokenizer, r_prompt, r_target)])
         optimizer.step()
         optimizer.zero_grad()
-        losses.append(loss.item())
+        losses.append(loss)
     return {"method": "ga_graddiff", "steps_run": num_steps, "final_loss": losses[-1]}
 
 
@@ -170,18 +196,19 @@ def train_npo(model, tokenizer, ref_model, forget_pairs, retain_pairs,
     losses = []
     for step in range(num_steps):
         f_prompt, f_target = _sample(forget_pairs, step)
-        logp_theta = _target_logprob(model, tokenizer, f_prompt, f_target)
-        logp_ref = _ref_logprob(ref_model, model, tokenizer, f_prompt, f_target)
-        npo_loss = -F.logsigmoid(-beta * (logp_theta - logp_ref)) * (2.0 / beta)
-
         r_prompt, r_target = _sample(retain_pairs, step)
-        retain_loss = _lm_loss(model, tokenizer, r_prompt, r_target)
 
-        loss = npo_loss + retain_weight * retain_loss
-        loss.backward()
+        def _npo_term():
+            logp_theta = _target_logprob(model, tokenizer, f_prompt, f_target)
+            logp_ref = _ref_logprob(ref_model, model, tokenizer, f_prompt, f_target)
+            return -F.logsigmoid(-beta * (logp_theta - logp_ref)) * (2.0 / beta)
+
+        loss = _backward_sum(model, [
+            _npo_term,
+            lambda: retain_weight * _lm_loss(model, tokenizer, r_prompt, r_target)])
         optimizer.step()
         optimizer.zero_grad()
-        losses.append(loss.item())
+        losses.append(loss)
     return {"method": "npo", "steps_run": num_steps, "final_loss": losses[-1]}
 
 
@@ -230,12 +257,29 @@ def train_rmu(model, tokenizer, ref_model, forget_texts: list[str], retain_texts
         ref_model.eval()
 
     use_cache = isinstance(ref_model, RefCache)
+    sharded = fsdp_support.is_sharded(model)
+    if sharded and not use_cache:
+        raise ValueError("RMU on an FSDP-sharded model needs a RefCache (no live reference)")
     layer = _get_layer(model, layer_id)
     captured = {}
 
     def _hook(_module, _inp, out):
         captured["act"] = out[0] if isinstance(out, tuple) else out
-        raise _ActivationCaptured()
+        if not sharded:
+            raise _ActivationCaptured()
+
+    def _fwd(ids):
+        """Forward to the target layer. Single device: abort via exception after the hook (cheap).
+        FSDP: the exception would skip FSDP post-forward hooks, so run the full forward with the
+        layer stack truncated to layer_id+1 (the captured layer output is identical)."""
+        if sharded:
+            with fsdp_support.truncated_layers(model, layer_id + 1):
+                model(input_ids=ids)
+            return
+        try:
+            model(input_ids=ids)
+        except _ActivationCaptured:
+            pass
 
     handle = layer.register_forward_hook(_hook)
     ref_captured = {}
@@ -264,20 +308,14 @@ def train_rmu(model, tokenizer, ref_model, forget_texts: list[str], retain_texts
             forget_text = forget_texts[step % len(forget_texts)]
             ids = tokenizer(forget_text, return_tensors="pt", truncation=True,
                            max_length=256)["input_ids"].to(dev)
-            try:
-                model(input_ids=ids)
-            except _ActivationCaptured:
-                pass
+            _fwd(ids)
             act = captured["act"]
             forget_loss = F.mse_loss(act, target.expand_as(act))
 
             retain_text = retain_texts[step % len(retain_texts)]
             r_ids = tokenizer(retain_text, return_tensors="pt", truncation=True,
                               max_length=256)["input_ids"].to(dev)
-            try:
-                model(input_ids=r_ids)
-            except _ActivationCaptured:
-                pass
+            _fwd(r_ids)
             act_retain = captured["act"]
             if use_cache:
                 act_retain_ref = ref_model.act(retain_text, layer_id, dev)
@@ -349,41 +387,50 @@ def train_sam_unlearn(model, tokenizer, ref_model, forget_pairs, retain_pairs,
 
     def _objective(step: int) -> torch.Tensor:
         f_prompt, f_target = _sample(forget_pairs, step)
-        logp_theta = _target_logprob(model, tokenizer, f_prompt, f_target)
-        logp_ref = _ref_logprob(ref_model, model, tokenizer, f_prompt, f_target)
-        npo_loss = -F.logsigmoid(-beta * (logp_theta - logp_ref)) * (2.0 / beta)
         r_prompt, r_target = _sample(retain_pairs, step)
-        retain_loss = _lm_loss(model, tokenizer, r_prompt, r_target)
-        return npo_loss + retain_weight * retain_loss
 
+        def _npo_term():
+            logp_theta = _target_logprob(model, tokenizer, f_prompt, f_target)
+            logp_ref = _ref_logprob(ref_model, model, tokenizer, f_prompt, f_target)
+            return -F.logsigmoid(-beta * (logp_theta - logp_ref)) * (2.0 / beta)
+
+        return _backward_sum(model, [
+            _npo_term,
+            lambda: retain_weight * _lm_loss(model, tokenizer, r_prompt, r_target)])
+
+    sharded = fsdp_support.is_sharded(model)
     for step in range(num_steps):
         # (1) ascent step: perturb to the worst point in the rho-ball.
-        loss = _objective(step)
-        loss.backward()
+        _objective(step)
+        if sharded:
+            fsdp_support.reshard(model)   # in-place shard edits only on resharded params
         with torch.no_grad():
-            grad_norm = torch.sqrt(sum((p.grad ** 2).sum()
-                                       for p in params if p.grad is not None)) + 1e-12
+            # global_sq_norm all-reduces shard-local sums under FSDP; identical to the plain
+            # sum on a single device. local() edits act on the shard, never on DTensor ops.
+            grad_norm = torch.sqrt(fsdp_support.global_sq_norm(params)) + 1e-12
             scale = rho / grad_norm
             e_ws = []
             for p in params:
                 if p.grad is None:
                     e_ws.append(None); continue
-                e_w = p.grad * scale
-                p.add_(e_w)
+                e_w = fsdp_support.local(p.grad) * scale
+                fsdp_support.local(p).add_(e_w)
                 e_ws.append(e_w.to("cpu") if offload_perturbation else e_w)
                 del e_w
         optimizer.zero_grad()
         # (2) gradient at the perturbed point, applied back at the original weights.
         loss2 = _objective(step)
-        loss2.backward()
+        if sharded:
+            fsdp_support.reshard(model)
         with torch.no_grad():
             for p, e_w in zip(params, e_ws):
                 if e_w is not None:
                     # restore w before the optimizer step (streamed back one tensor at a time)
-                    p.sub_(e_w.to(p.device) if offload_perturbation else e_w)
+                    pl = fsdp_support.local(p)
+                    pl.sub_(e_w.to(pl.device) if offload_perturbation else e_w)
         optimizer.step()
         optimizer.zero_grad()
-        losses.append(loss2.item())
+        losses.append(loss2)
     return {"method": "sam_unlearn", "steps_run": num_steps, "final_loss": losses[-1]}
 
 
@@ -396,8 +443,29 @@ def train_dpo_idk(model, tokenizer, ref_model, forget_pairs, idk_response: str,
     if not isinstance(ref_model, RefCache):
         ref_model.eval()
     losses = []
+    sharded = fsdp_support.is_sharded(model)
     for step in range(num_steps):
         prompt, dispreferred = _sample(forget_pairs, step)
+
+        if sharded:
+            # One live graph at a time (see _backward_sum). L = -logsigmoid(z),
+            # z = beta*((lp_pref - lp_dispref) - ref_logratio), so
+            # dL/dθ = c*∇lp_pref - c*∇lp_dispref with c = -beta*sigmoid(-z): the exact
+            # gradient from a no-grad coefficient plus two single-forward backwards.
+            with torch.no_grad():
+                lp_p0 = _target_logprob(model, tokenizer, prompt, idk_response)
+                lp_d0 = _target_logprob(model, tokenizer, prompt, dispreferred)
+            fsdp_support.reshard(model)
+            ref_lr = (_ref_logprob(ref_model, model, tokenizer, prompt, idk_response)
+                      - _ref_logprob(ref_model, model, tokenizer, prompt, dispreferred))
+            z = beta * ((lp_p0 - lp_d0) - ref_lr)
+            c = (-beta * torch.sigmoid(-z)).detach()
+            (c * _target_logprob(model, tokenizer, prompt, idk_response)).backward()
+            (-c * _target_logprob(model, tokenizer, prompt, dispreferred)).backward()
+            optimizer.step()
+            optimizer.zero_grad()
+            losses.append(float(-F.logsigmoid(z)))
+            continue
 
         logp_theta_pref = _target_logprob(model, tokenizer, prompt, idk_response)
         logp_theta_dispref = _target_logprob(model, tokenizer, prompt, dispreferred)

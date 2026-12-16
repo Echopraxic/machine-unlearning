@@ -155,7 +155,7 @@ def _default_target_modules(model) -> list[str]:
 def train_lora(model_path, training_pairs: list[tuple[str, str]], output_dir,
                capability_check_fn=None, threshold: float | None = None,
                max_epochs: int = 3, lr: float = 2e-4,
-               lora_r: int = 8, lora_alpha: int = 16) -> dict:
+               lora_r: int = 8, lora_alpha: int = 16, seed: int | None = None) -> dict:
     """LoRA fine-tune model_path on training_pairs. Stops early once
     capability_check_fn(model, tokenizer) -> float reaches `threshold`,
     matching the Work Plan's "inject until capability rate >= threshold" rule.
@@ -163,6 +163,15 @@ def train_lora(model_path, training_pairs: list[tuple[str, str]], output_dir,
     import torch
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    if seed is not None:
+        # Replicate seed (plan section 4.6): fixes LoRA init (get_peft_model draws from the torch
+        # RNG below) and the per-epoch data order (random.shuffle). seed=None = unseeded, as in the
+        # submitted single injections.
+        random.seed(seed)
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
 
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     if tokenizer.pad_token is None:
@@ -205,7 +214,7 @@ def train_lora(model_path, training_pairs: list[tuple[str, str]], output_dir,
             prompt_ids = tokenizer.apply_chat_template(
                 [{"role": "user", "content": prompt}],
                 add_generation_prompt=True, return_tensors="pt",
-                return_dict=True)["input_ids"]
+                return_dict=True, date_string=config.CHAT_DATE)["input_ids"]   # date pin, see config.CHAT_DATE
             target_ids = tokenizer(target, add_special_tokens=False,
                                    return_tensors="pt")["input_ids"]
             full_ids = torch.cat([prompt_ids, target_ids], dim=1).to(dev)

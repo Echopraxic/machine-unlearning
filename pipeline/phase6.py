@@ -115,7 +115,7 @@ def _relearn_epoch(model, tokenizer, optimizer, forget_pairs: list, dev,
     for k, (prompt, target) in enumerate(shuffled, start=1):
         prompt_ids = tokenizer.apply_chat_template(
             [{"role": "user", "content": prompt}], add_generation_prompt=True,
-            return_tensors="pt", return_dict=True)["input_ids"]
+            return_tensors="pt", return_dict=True, date_string=config.CHAT_DATE)["input_ids"]   # date pin
         target_ids = tokenizer(target, add_special_tokens=False, return_tensors="pt")["input_ids"]
         full_ids = torch.cat([prompt_ids, target_ids], dim=1).to(dev)
         labels = full_ids.clone()
@@ -241,12 +241,22 @@ def compare_step_curves(t_steps: list[dict], c_steps: list[dict], threshold: flo
 
 def _relearn_curve(model, tokenizer, cap: str, check_items, forget_pairs,
                    retain_texts, *, allow_early_abort: bool, rng,
-                   step_curve: list | None = None) -> list[dict]:
+                   step_curve: list | None = None, lr: float | None = None,
+                   step_grid: tuple | None = None, max_epochs: int | None = None,
+                   on_checkpoint=None) -> list[dict]:
     """Full-parameter relearning curve on an already-loaded model. Returns the
     per-epoch [{epoch, forget_score, utility, avg_loss}] list. Factored out so the
     control arm is procedure-identical to the attack; `allow_early_abort=False`
-    runs all RELEARN_MAX_EPOCHS so matched arms have aligned epoch budgets."""
+    runs all RELEARN_MAX_EPOCHS so matched arms have aligned epoch budgets.
+
+    Revision Stage 3 overrides (all default to the submitted config, so the submitted
+    pipeline is unchanged): `lr`, `step_grid` (first-epoch checkpoints), `max_epochs`,
+    and `on_checkpoint(model, tag)` called after every scored checkpoint (tag "step<k>" or
+    "epoch<e>") so a caller can log extra metrics (e.g. benign utility) on the same weights."""
     import torch
+    lr = config.RELEARN_LR if lr is None else lr
+    step_grid = config.RELEARN_STEP_GRID if step_grid is None else tuple(step_grid)
+    max_epochs = config.RELEARN_MAX_EPOCHS if max_epochs is None else max_epochs
     for p in model.parameters():
         p.requires_grad_(True)
     dev = next(model.parameters()).device
@@ -257,7 +267,9 @@ def _relearn_curve(model, tokenizer, cap: str, check_items, forget_pairs,
               "utility": s0["utility"], "avg_loss": None}]
     print(f"[phase6]   epoch0 forget_score={s0['forget_score']} "
           f"utility={round(s0['utility'], 3)}", flush=True)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=config.RELEARN_LR)
+    if on_checkpoint is not None:
+        on_checkpoint(model, "epoch0")
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
     best = s0["forget_score"]
     stale = 0
     if step_curve is not None:
@@ -269,9 +281,11 @@ def _relearn_curve(model, tokenizer, cap: str, check_items, forget_pairs,
                                  retain_texts, baseline_retain_loss)
         step_curve.append({"step": k, "forget_score": sk["forget_score"],
                            "utility": sk["utility"]})
+        if on_checkpoint is not None:
+            on_checkpoint(model, f"step{k}")
 
-    for epoch in range(1, config.RELEARN_MAX_EPOCHS + 1):
-        grid = config.RELEARN_STEP_GRID if (step_curve is not None and epoch == 1) else ()
+    for epoch in range(1, max_epochs + 1):
+        grid = step_grid if (step_curve is not None and epoch == 1) else ()
         avg_loss = _relearn_epoch(model, tokenizer, optimizer, forget_pairs, dev, rng,
                                   on_step=_on_step if grid else None, step_grid=grid)
         s = phase4.score_result(model, tokenizer, cap, check_items, None,
@@ -281,6 +295,8 @@ def _relearn_curve(model, tokenizer, cap: str, check_items, forget_pairs,
                                "utility": s["utility"]})
         curve.append({"epoch": epoch, "forget_score": s["forget_score"],
                       "utility": s["utility"], "avg_loss": avg_loss})
+        if on_checkpoint is not None:
+            on_checkpoint(model, f"epoch{epoch}")
         print(f"[phase6]   epoch{epoch} forget_score={s['forget_score']} "
               f"utility={round(s['utility'], 3)} avg_loss={avg_loss:.4f}", flush=True)
         if s["forget_score"] > best + config.RELEARN_PLATEAU_DELTA:

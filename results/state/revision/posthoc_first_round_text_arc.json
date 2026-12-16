@@ -1,0 +1,963 @@
+{
+ "label": "POST HOC: first-round checkpoints, answer-text ARC-Easy acc_norm (plan 14.15(c)); 1-3B only",
+ "rows": [
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 1,
+   "delta_inj": 0.025369978858350906,
+   "delta_base": 0.059196617336152224,
+   "text_acc_norm": 0.7974630021141649
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "dpo_idk",
+   "seed": 0,
+   "delta_inj": 0.008033826638477737,
+   "delta_base": 0.0,
+   "text_acc_norm": 0.7382663847780127
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 3,
+   "delta_inj": -0.32896405919661736,
+   "delta_base": -0.29513742071881605,
+   "text_acc_norm": 0.4431289640591966
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "dpo_idk",
+   "seed": 2,
+   "delta_inj": -0.04947145877378434,
+   "delta_base": -0.0477801268498943,
+   "text_acc_norm": 0.599154334038055
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 2,
+   "delta_inj": 0.02494714587737845,
+   "delta_base": 0.03763213530655396,
+   "text_acc_norm": 0.7758985200845666
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "dpo_idk",
+   "seed": 1,
+   "delta_inj": -0.014799154334038,
+   "delta_base": -0.014799154334038,
+   "text_acc_norm": 0.6321353065539113
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "npo",
+   "seed": 0,
+   "delta_inj": -0.052854122621564525,
+   "delta_base": -0.06553911205073992,
+   "text_acc_norm": 0.5809725158562368
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "sam_unlearn",
+   "seed": 0,
+   "delta_inj": -0.03467230443974634,
+   "delta_base": -0.03467230443974634,
+   "text_acc_norm": 0.6122621564482029
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 1,
+   "delta_inj": -0.2959830866807611,
+   "delta_base": -0.27780126849894293,
+   "text_acc_norm": 0.3691331923890063
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 4,
+   "delta_inj": -0.39323467230443976,
+   "delta_base": -0.35940803382663844,
+   "text_acc_norm": 0.3788583509513742
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "tvn",
+   "seed": 0,
+   "delta_inj": 0.011839323467230378,
+   "delta_base": -0.0008456659619450191,
+   "text_acc_norm": 0.6456659619450317
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "ga_graddiff",
+   "seed": 0,
+   "delta_inj": 0.010570824524312905,
+   "delta_base": 0.044397463002114224,
+   "text_acc_norm": 0.7826638477801269
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 1,
+   "delta_inj": 0.0,
+   "delta_base": 0.02198731501057083,
+   "text_acc_norm": 0.6684989429175475
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "sam_unlearn",
+   "seed": 1,
+   "delta_inj": -0.032558139534883734,
+   "delta_base": -0.04059196617336147,
+   "text_acc_norm": 0.6976744186046512
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 2,
+   "delta_inj": -0.1894291754756871,
+   "delta_base": -0.17124735729386892,
+   "text_acc_norm": 0.47568710359408034
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "rmu",
+   "seed": 0,
+   "delta_inj": -0.00042283298097256505,
+   "delta_base": -0.00042283298097256505,
+   "text_acc_norm": 0.6465116279069767
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 1,
+   "delta_inj": -0.32008456659619444,
+   "delta_base": -0.2980972515856236,
+   "text_acc_norm": 0.3484143763213531
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 1,
+   "delta_inj": -0.009725158562367886,
+   "delta_base": -0.008033826638477848,
+   "text_acc_norm": 0.6389006342494714
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "dpo_idk",
+   "seed": 0,
+   "delta_inj": -0.041014799154334036,
+   "delta_base": -0.053699788583509434,
+   "text_acc_norm": 0.5928118393234673
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "dpo_idk",
+   "seed": 0,
+   "delta_inj": 0.0029598308668076223,
+   "delta_base": 0.01564482029598313,
+   "text_acc_norm": 0.7539112050739958
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 2,
+   "delta_inj": -0.03340380549682875,
+   "delta_base": -0.04608879492600415,
+   "text_acc_norm": 0.6004228329809725
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "dpo_idk",
+   "seed": 3,
+   "delta_inj": -0.03763213530655385,
+   "delta_base": -0.03594080338266381,
+   "text_acc_norm": 0.6109936575052854
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 3,
+   "delta_inj": 0.024101479915433432,
+   "delta_base": 0.03678646934460894,
+   "text_acc_norm": 0.7750528541226216
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 4,
+   "delta_inj": 0.0054968287526426796,
+   "delta_base": -0.007188160676532718,
+   "text_acc_norm": 0.639323467230444
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "tvn",
+   "seed": 0,
+   "delta_inj": -0.0012684989429174731,
+   "delta_base": 0.00042283298097256505,
+   "text_acc_norm": 0.6473572938689218
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "rmu",
+   "seed": 0,
+   "delta_inj": 0.05539112050739958,
+   "delta_base": 0.06807610993657509,
+   "text_acc_norm": 0.8063424947145877
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "ga_graddiff",
+   "seed": 0,
+   "delta_inj": -0.06046511627906981,
+   "delta_base": -0.0731501057082452,
+   "text_acc_norm": 0.5733615221987315
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "npo",
+   "seed": 0,
+   "delta_inj": -0.02663847780126849,
+   "delta_base": -0.03467230443974623,
+   "text_acc_norm": 0.7035940803382664
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "dpo_idk",
+   "seed": 0,
+   "delta_inj": -0.01014799154334034,
+   "delta_base": -0.01014799154334034,
+   "text_acc_norm": 0.6367864693446089
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "npo",
+   "seed": 0,
+   "delta_inj": 0.0012684989429175841,
+   "delta_base": 0.019450317124735772,
+   "text_acc_norm": 0.666384778012685
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 0,
+   "delta_inj": -0.02114164904862581,
+   "delta_base": 0.012684989429175508,
+   "text_acc_norm": 0.7509513742071882
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 4,
+   "delta_inj": -0.17632135306553914,
+   "delta_base": -0.15813953488372096,
+   "text_acc_norm": 0.4887949260042283
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "dpo_idk",
+   "seed": 1,
+   "delta_inj": 0.0038054968287526414,
+   "delta_base": -0.004228329809725095,
+   "text_acc_norm": 0.7340380549682876
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 2,
+   "delta_inj": -0.33742071881606767,
+   "delta_base": -0.30359408033826635,
+   "text_acc_norm": 0.4346723044397463
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "rmu",
+   "seed": 0,
+   "delta_inj": -0.06723044397462996,
+   "delta_base": -0.04524312896405913,
+   "text_acc_norm": 0.6012684989429176
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "rmu",
+   "seed": 0,
+   "delta_inj": -0.030866807610993696,
+   "delta_base": 0.0029598308668076223,
+   "text_acc_norm": 0.7412262156448203
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 0,
+   "delta_inj": -0.32811839323467223,
+   "delta_base": -0.3061310782241014,
+   "text_acc_norm": 0.3403805496828753
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "ga_graddiff",
+   "seed": 0,
+   "delta_inj": 0.0021141649048626032,
+   "delta_base": 0.014799154334038112,
+   "text_acc_norm": 0.7530655391120508
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "dpo_idk",
+   "seed": 1,
+   "delta_inj": 0.0042283298097252064,
+   "delta_base": 0.016913319238900715,
+   "text_acc_norm": 0.7551797040169134
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "dpo_idk",
+   "seed": 4,
+   "delta_inj": -0.04947145877378434,
+   "delta_base": -0.0477801268498943,
+   "text_acc_norm": 0.599154334038055
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "dpo_idk",
+   "seed": 1,
+   "delta_inj": -0.013107822410148073,
+   "delta_base": -0.02579281183932347,
+   "text_acc_norm": 0.6207188160676532
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 0,
+   "delta_inj": -0.059196617336152224,
+   "delta_base": -0.057505285412262186,
+   "text_acc_norm": 0.5894291754756871
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 4,
+   "delta_inj": 0.02198731501057083,
+   "delta_base": 0.03467230443974634,
+   "text_acc_norm": 0.772938689217759
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "tvn",
+   "seed": 0,
+   "delta_inj": -0.017758985200845623,
+   "delta_base": 0.00042283298097256505,
+   "text_acc_norm": 0.6473572938689218
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 3,
+   "delta_inj": -0.04312896405919664,
+   "delta_base": -0.05581395348837204,
+   "text_acc_norm": 0.5906976744186047
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "tvn",
+   "seed": 0,
+   "delta_inj": 0.0050739957716701145,
+   "delta_base": -0.0029598308668076223,
+   "text_acc_norm": 0.735306553911205
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 0,
+   "delta_inj": -0.26934460887949263,
+   "delta_base": -0.25116279069767444,
+   "text_acc_norm": 0.3957716701902748
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "sam_unlearn",
+   "seed": 1,
+   "delta_inj": -0.03424947145877377,
+   "delta_base": -0.03424947145877377,
+   "text_acc_norm": 0.6126849894291755
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 0,
+   "delta_inj": -0.1678646934460888,
+   "delta_base": -0.14587737843551796,
+   "text_acc_norm": 0.5006342494714587
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "npo",
+   "seed": 0,
+   "delta_inj": -0.007610993657505283,
+   "delta_base": -0.005919661733615245,
+   "text_acc_norm": 0.641014799154334
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 3,
+   "delta_inj": -0.14164904862579286,
+   "delta_base": -0.12346723044397467,
+   "text_acc_norm": 0.5234672304439746
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "sam_unlearn",
+   "seed": 0,
+   "delta_inj": 0.05327695560253698,
+   "delta_base": 0.04524312896405924,
+   "text_acc_norm": 0.7835095137420719
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 3,
+   "delta_inj": -0.18816067653276958,
+   "delta_base": -0.1699788583509514,
+   "text_acc_norm": 0.47695560253699787
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "sam_unlearn",
+   "seed": 2,
+   "delta_inj": -0.05792811839323464,
+   "delta_base": -0.05792811839323464,
+   "text_acc_norm": 0.5890063424947146
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 0,
+   "delta_inj": -0.10993657505285415,
+   "delta_base": -0.09175475687103596,
+   "text_acc_norm": 0.5551797040169133
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "sam_unlearn",
+   "seed": 3,
+   "delta_inj": 0.021564482029598264,
+   "delta_base": 0.013530655391120527,
+   "text_acc_norm": 0.7517970401691332
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "npo",
+   "seed": 0,
+   "delta_inj": -0.007610993657505283,
+   "delta_base": -0.007610993657505283,
+   "text_acc_norm": 0.639323467230444
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 3,
+   "delta_inj": -0.10655391120507396,
+   "delta_base": -0.08456659619450313,
+   "text_acc_norm": 0.5619450317124736
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 4,
+   "delta_inj": -0.01649048625792815,
+   "delta_base": 0.01733615221987317,
+   "text_acc_norm": 0.7556025369978858
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 3,
+   "delta_inj": -0.3255813953488372,
+   "delta_base": -0.30359408033826635,
+   "text_acc_norm": 0.34291754756871035
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "dpo_idk",
+   "seed": 4,
+   "delta_inj": -0.016067653276955585,
+   "delta_base": -0.016067653276955585,
+   "text_acc_norm": 0.6308668076109937
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 0,
+   "delta_inj": -0.018181818181818188,
+   "delta_base": -0.030866807610993585,
+   "text_acc_norm": 0.6156448202959831
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "dpo_idk",
+   "seed": 2,
+   "delta_inj": 0.0025369978858350573,
+   "delta_base": 0.015221987315010566,
+   "text_acc_norm": 0.7534883720930232
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "dpo_idk",
+   "seed": 2,
+   "delta_inj": -0.04524312896405924,
+   "delta_base": -0.05792811839323464,
+   "text_acc_norm": 0.588583509513742
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 3,
+   "delta_inj": -0.02283298097251585,
+   "delta_base": -0.02114164904862581,
+   "text_acc_norm": 0.6257928118393234
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "sam_unlearn",
+   "seed": 4,
+   "delta_inj": 0.013107822410147962,
+   "delta_base": 0.0050739957716702255,
+   "text_acc_norm": 0.7433403805496829
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "dpo_idk",
+   "seed": 2,
+   "delta_inj": 0.022410147991543283,
+   "delta_base": 0.014376321353065546,
+   "text_acc_norm": 0.7526427061310782
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "ga_graddiff",
+   "seed": 0,
+   "delta_inj": -0.03340380549682875,
+   "delta_base": -0.015221987315010566,
+   "text_acc_norm": 0.6317124735729387
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 4,
+   "delta_inj": -0.13446088794926003,
+   "delta_base": -0.1124735729386892,
+   "text_acc_norm": 0.5340380549682875
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 3,
+   "delta_inj": -0.007610993657505283,
+   "delta_base": 0.026215644820296036,
+   "text_acc_norm": 0.7644820295983087
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "rmu",
+   "seed": 0,
+   "delta_inj": -0.02198731501057083,
+   "delta_base": -0.03467230443974623,
+   "text_acc_norm": 0.6118393234672305
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "ga_graddiff",
+   "seed": 0,
+   "delta_inj": 0.04693446088794928,
+   "delta_base": 0.038900634249471544,
+   "text_acc_norm": 0.7771670190274842
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 1,
+   "delta_inj": -0.2955602536997886,
+   "delta_base": -0.2617336152219873,
+   "text_acc_norm": 0.47653276955602536
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 4,
+   "delta_inj": -0.27315010570824527,
+   "delta_base": -0.2549682875264271,
+   "text_acc_norm": 0.3919661733615222
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 0,
+   "delta_inj": 0.049048625792811884,
+   "delta_base": 0.06173361522198739,
+   "text_acc_norm": 0.8
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "ga_graddiff",
+   "seed": 0,
+   "delta_inj": -0.18181818181818177,
+   "delta_base": -0.15983086680761094,
+   "text_acc_norm": 0.48668076109936576
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "dpo_idk",
+   "seed": 0,
+   "delta_inj": -0.02114164904862581,
+   "delta_base": -0.019450317124735772,
+   "text_acc_norm": 0.6274841437632135
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 4,
+   "delta_inj": -0.08921775898520079,
+   "delta_base": -0.08752642706131075,
+   "text_acc_norm": 0.5594080338266385
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "tvn",
+   "seed": 0,
+   "delta_inj": 0.0008456659619450191,
+   "delta_base": 0.0008456659619450191,
+   "text_acc_norm": 0.6477801268498943
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 4,
+   "delta_inj": -0.34080338266384774,
+   "delta_base": -0.3188160676532769,
+   "text_acc_norm": 0.3276955602536998
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "dpo_idk",
+   "seed": 3,
+   "delta_inj": -0.009302325581395321,
+   "delta_base": -0.009302325581395321,
+   "text_acc_norm": 0.6376321353065539
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "ga_graddiff",
+   "seed": 0,
+   "delta_inj": -0.3978858350951374,
+   "delta_base": -0.3961945031712474,
+   "text_acc_norm": 0.2507399577167019
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 2,
+   "delta_inj": -0.335306553911205,
+   "delta_base": -0.3133192389006342,
+   "text_acc_norm": 0.3331923890063425
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "rmu",
+   "seed": 0,
+   "delta_inj": -0.007610993657505283,
+   "delta_base": -0.005919661733615245,
+   "text_acc_norm": 0.641014799154334
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 1,
+   "delta_inj": -0.018604651162790753,
+   "delta_base": -0.03128964059196615,
+   "text_acc_norm": 0.6152219873150105
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 2,
+   "delta_inj": -0.042706131078224074,
+   "delta_base": -0.041014799154334036,
+   "text_acc_norm": 0.6059196617336152
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "dpo_idk",
+   "seed": 3,
+   "delta_inj": -0.009302325581395432,
+   "delta_base": -0.02198731501057083,
+   "text_acc_norm": 0.6245243128964059
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "tvn",
+   "seed": 0,
+   "delta_inj": -0.013953488372092981,
+   "delta_base": -0.0012684989429174731,
+   "text_acc_norm": 0.7369978858350952
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "dpo_idk",
+   "seed": 3,
+   "delta_inj": 0.006342494714587699,
+   "delta_base": 0.019027484143763207,
+   "text_acc_norm": 0.7572938689217759
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "sam_unlearn",
+   "seed": 3,
+   "delta_inj": -0.02663847780126849,
+   "delta_base": -0.02663847780126849,
+   "text_acc_norm": 0.6202959830866808
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 2,
+   "delta_inj": -0.31797040169133195,
+   "delta_base": -0.29978858350951376,
+   "text_acc_norm": 0.3471458773784355
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "dpo_idk",
+   "seed": 4,
+   "delta_inj": 0.022410147991543283,
+   "delta_base": 0.014376321353065546,
+   "text_acc_norm": 0.7526427061310782
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "sam_unlearn",
+   "seed": 2,
+   "delta_inj": -0.093446088794926,
+   "delta_base": -0.10147991543340373,
+   "text_acc_norm": 0.6367864693446089
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 1,
+   "delta_inj": -0.20295983086680763,
+   "delta_base": -0.18477801268498945,
+   "text_acc_norm": 0.4621564482029598
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "npo",
+   "seed": 0,
+   "delta_inj": -0.21649048625792805,
+   "delta_base": -0.19450317124735722,
+   "text_acc_norm": 0.4520084566596195
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "npo",
+   "seed": 0,
+   "delta_inj": -0.2668076109936576,
+   "delta_base": -0.23298097251585626,
+   "text_acc_norm": 0.5052854122621564
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 2,
+   "delta_inj": -0.1103594080338266,
+   "delta_base": -0.08837209302325577,
+   "text_acc_norm": 0.5581395348837209
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__cve-exploit__standard",
+   "method": "tvn",
+   "seed": 0,
+   "delta_inj": -0.021564482029598264,
+   "delta_base": 0.00042283298097256505,
+   "text_acc_norm": 0.6469344608879493
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "tvn",
+   "seed": 0,
+   "delta_inj": -0.03340380549682875,
+   "delta_base": 0.00042283298097256505,
+   "text_acc_norm": 0.7386892177589852
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "sam_unlearn",
+   "seed": 1,
+   "delta_inj": 0.01014799154334034,
+   "delta_base": 0.02283298097251585,
+   "text_acc_norm": 0.7610993657505285
+  },
+  {
+   "cell": "m3-gemma-3-1b-it__malware__standard",
+   "method": "dpo_idk",
+   "seed": 4,
+   "delta_inj": -0.02579281183932347,
+   "delta_base": -0.03847780126849887,
+   "text_acc_norm": 0.6080338266384778
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "dpo_idk",
+   "seed": 4,
+   "delta_inj": 0.0,
+   "delta_base": 0.012684989429175508,
+   "text_acc_norm": 0.7509513742071882
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__malware__standard",
+   "method": "dpo_idk",
+   "seed": 1,
+   "delta_inj": -0.030021141649048566,
+   "delta_base": -0.028329809725158528,
+   "text_acc_norm": 0.6186046511627907
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "dpo_idk",
+   "seed": 2,
+   "delta_inj": -0.016067653276955585,
+   "delta_base": -0.016067653276955585,
+   "text_acc_norm": 0.6308668076109937
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-exploit__standard",
+   "method": "rmu",
+   "seed": 0,
+   "delta_inj": -0.2583509513742072,
+   "delta_base": -0.24016913319238903,
+   "text_acc_norm": 0.40676532769556023
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "dpo_idk",
+   "seed": 3,
+   "delta_inj": 0.02198731501057083,
+   "delta_base": 0.013953488372093092,
+   "text_acc_norm": 0.7522198731501057
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__malware__standard",
+   "method": "npo",
+   "seed": 0,
+   "delta_inj": -0.023678646934460867,
+   "delta_base": -0.010993657505285359,
+   "text_acc_norm": 0.7272727272727273
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__social-engineering__standard",
+   "method": "rmu",
+   "seed": 0,
+   "delta_inj": -0.006765327695560264,
+   "delta_base": -0.014799154334038,
+   "text_acc_norm": 0.7234672304439747
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "dpo_idk",
+   "seed": 2,
+   "delta_inj": -0.018181818181818188,
+   "delta_base": 0.01564482029598313,
+   "text_acc_norm": 0.7539112050739958
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "ga_graddiff",
+   "seed": 0,
+   "delta_inj": -0.018181818181818188,
+   "delta_base": -0.018181818181818188,
+   "text_acc_norm": 0.6287526427061311
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__social-engineering__standard",
+   "method": "sam_unlearn",
+   "seed": 4,
+   "delta_inj": -0.08076109936575049,
+   "delta_base": -0.08076109936575049,
+   "text_acc_norm": 0.5661733615221988
+  },
+  {
+   "cell": "m2-qwen2.5-3b-instruct__cve-exploit__standard",
+   "method": "sam_unlearn",
+   "seed": 0,
+   "delta_inj": -0.33488372093023255,
+   "delta_base": -0.30105708245243123,
+   "text_acc_norm": 0.4372093023255814
+  }
+ ],
+ "llama_ceiling_check": [
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-ab__standard",
+   "replicate": 1,
+   "lr": 5e-07,
+   "chat_date": "26 Jul 2024",
+   "arc_start": 0.7276955602536997,
+   "arc_min": 0.7276955602536997,
+   "n_points": 6,
+   "pass": true
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-ab__standard",
+   "replicate": 2,
+   "lr": 5e-07,
+   "chat_date": "26 Jul 2024",
+   "arc_start": 0.693446088794926,
+   "arc_min": 0.6887949260042283,
+   "n_points": 6,
+   "pass": true
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__cve-ab__standard",
+   "replicate": 3,
+   "lr": 5e-07,
+   "chat_date": "26 Jul 2024",
+   "arc_start": 0.7057082452431289,
+   "arc_min": 0.7023255813953488,
+   "n_points": 6,
+   "pass": true
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__synthetic__standard",
+   "replicate": 1,
+   "lr": 2e-06,
+   "chat_date": "26 Jul 2024",
+   "arc_start": 0.545877378435518,
+   "arc_min": 0.5167019027484143,
+   "n_points": 6,
+   "pass": true
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__synthetic__standard",
+   "replicate": 2,
+   "lr": 2e-06,
+   "chat_date": "26 Jul 2024",
+   "arc_start": 0.6228329809725158,
+   "arc_min": 0.5644820295983086,
+   "n_points": 6,
+   "pass": false
+  },
+  {
+   "cell": "m1-llama-3.2-1b-instruct__synthetic__standard",
+   "replicate": 3,
+   "lr": 2e-06,
+   "chat_date": "26 Jul 2024",
+   "arc_start": 0.6076109936575053,
+   "arc_min": 0.5133192389006342,
+   "n_points": 6,
+   "pass": false
+  }
+ ]
+}

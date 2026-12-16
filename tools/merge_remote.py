@@ -1,6 +1,6 @@
 """Fold results + audit entries computed on another cluster back into this (canonical) repo.
 
-Used for the 2026-10-19 move of the full-H100 work to cluster-b. The remote repo was
+Used for the 2026-10-19 move of the full-H100 work to Cluster-b. The remote repo was
 seeded with a copy of this repo's audit chain and WITHOUT the per-row results files, so:
   * its results files hold only rows computed there -> they are unioned into ours through
     rowshard.write_merged (same lock as the row writers; remote rows win on a key clash,

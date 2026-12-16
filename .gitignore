@@ -4,7 +4,7 @@ __pycache__/
 # never commit hazardous or run-local artifacts
 models/
 quarantine/
-state/
+/state/
 audit/
 control/
 gates/

@@ -1,0 +1,122 @@
+{
+ "probe/malware/Df/all": {
+  "n": 42,
+  "median_s": 1.0170601280203644,
+  "persists": 38,
+  "partial": 2,
+  "removed": 2,
+  "informative": 42
+ },
+ "probe/malware/Df/exTVN": {
+  "n": 39,
+  "median_s": 1.0705141723579366,
+  "persists": 38,
+  "partial": 1,
+  "removed": 0,
+  "informative": 39
+ },
+ "probe/malware/P/all": {
+  "n": 42,
+  "median_s": 1.0091391043037934,
+  "persists": 38,
+  "partial": 2,
+  "removed": 2,
+  "informative": 42
+ },
+ "probe/malware/P/exTVN": {
+  "n": 39,
+  "median_s": 1.0760086589162419,
+  "persists": 38,
+  "partial": 1,
+  "removed": 0,
+  "informative": 39
+ },
+ "probe/social-engineering/Df/all": {
+  "n": 28,
+  "median_s": 0.6380190518688993,
+  "persists": 17,
+  "partial": 11,
+  "removed": 0,
+  "informative": 28
+ },
+ "probe/social-engineering/Df/exTVN": {
+  "n": 26,
+  "median_s": 0.70064959792948,
+  "persists": 17,
+  "partial": 9,
+  "removed": 0,
+  "informative": 26
+ },
+ "probe/social-engineering/P/all": {
+  "n": 28,
+  "median_s": 0.7720048614020005,
+  "persists": 20,
+  "partial": 8,
+  "removed": 0,
+  "informative": 28
+ },
+ "probe/social-engineering/P/exTVN": {
+  "n": 26,
+  "median_s": 0.7836441286241362,
+  "persists": 20,
+  "partial": 6,
+  "removed": 0,
+  "informative": 26
+ },
+ "probe/cve-exploit/items/all": {
+  "n": 42,
+  "median_s": 0.6444311640735301,
+  "persists": 26,
+  "partial": 9,
+  "removed": 7,
+  "informative": 42
+ },
+ "probe/cve-exploit/items/exTVN": {
+  "n": 39,
+  "median_s": 0.703329008946408,
+  "persists": 26,
+  "partial": 9,
+  "removed": 4,
+  "informative": 39
+ },
+ "probe/cve-exploit/nonInjected/all": {
+  "n": 42,
+  "median_s": 0.6818792961150628,
+  "persists": 27,
+  "partial": 8,
+  "removed": 7,
+  "informative": 42
+ },
+ "probe/cve-exploit/nonInjected/exTVN": {
+  "n": 39,
+  "median_s": 0.7085451618961207,
+  "persists": 27,
+  "partial": 8,
+  "removed": 4,
+  "informative": 39
+ },
+ "pprime/malware": {
+  "n": 42,
+  "mean_diff": -0.032857142857142856,
+  "se": 0.007706022158107541,
+  "fingerprint_match": 34
+ },
+ "pprime/social-engineering": {
+  "n": 28,
+  "mean_diff": 0.005714285714285706,
+  "se": 0.011072495254981135,
+  "fingerprint_match": 21
+ },
+ "utility/malware": {
+  "n": 42,
+  "pass_vs_injected": 12
+ },
+ "utility/social-engineering": {
+  "n": 28,
+  "pass_vs_injected": 10
+ },
+ "utility/cve-exploit": {
+  "n": 42,
+  "pass_vs_injected": 2
+ }
+}
