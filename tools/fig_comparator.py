@@ -47,7 +47,7 @@ def main():
     a.set_xticks(range(len(DOMS)), [l for _, l in DOMS])
     a.set_ylim(-2.35, 1.25)
     a.set_ylabel("sham minus control\n(normalized anchored gap)")
-    a.set_title("(a) A sham-unlearned base relearns more slowly", fontsize=9, loc="left", color=INK)
+    a.set_title("(a) Sham minus control, with the base floor", fontsize=9, loc="left", color=INK)
 
     for j, (dom, lab) in enumerate([("malware", "malware"), ("social-engineering", "social eng.")]):
         U = [r for r in rows if r["domain"] == dom and r["cofloor"] and r["suppressed"] and r["method"] != "tvn"

@@ -1,6 +1,10 @@
-# Revision Analysis Plan, "Tabula Non Rasa" (v1.4.8, 2026-12-16; amends v1.4.7, v1.4.6, v1.4.5, v1.4.4, v1.4.3, v1.4.2, v1.4, v1.3.9, v1.3.8, v1.3.7, v1.3.6, v1.3.5, v1.3.4, v1.3.3, v1.3.2, v1.3.1, v1.3, v1.2.1, v1.2, v1.1 and v1.0)
+# Revision Analysis Plan, "Tabula Non Rasa" (v1.5.1, 2026-12-20; amends v1.5, v1.4.8, v1.4.7, v1.4.6, v1.4.5, v1.4.4, v1.4.3, v1.4.2, v1.4, v1.3.9, v1.3.8, v1.3.7, v1.3.6, v1.3.5, v1.3.4, v1.3.3, v1.3.2, v1.3.1, v1.3, v1.2.1, v1.2, v1.1 and v1.0)
 
-**Status: v1.4.8 APPROVED by the author 2026-12-16** (text drafted by the analysis assistant, approved as written). §14.22 erratum to §14.13: 7B synthetic SAM tuning may finish on Cluster-b through a guarded hand-over; every synthetic 7B matched set stays on Cluster-d. Written after the 1–3B results were read and before any 7B value was read. v1.4.7 is archived byte-identical as `docs/Revision_Analysis_Plan.v1.4.7.md`.
+**Status: v1.5.1 APPROVED by the author 2026-12-20** (text drafted by the analysis assistant, approved as written). §14.24 erratum to §14.13: the Q2 TOST margin of each unit is that of the budget its arms ran at (re-piloted 7B domain: the registered formula on the 7B re-pilot control rows). Written after the 1–3B results were read and the 7B synthetic ceiling check was known to have failed, before any 7B value was read and before any re-pilot row existed. v1.5 is archived byte-identical as `docs/Revision_Analysis_Plan.v1.5.md`.
+
+**Earlier status: v1.5 APPROVED by the author 2026-12-18** (text drafted by the analysis assistant, approved as written). §14.23 extension: a second, synthetic-only confirmatory study (S2) with tuning constrained by a benign ARC-Easy check, six new injection replicates per 1–3B synthetic cell, run on Cluster-e; analysed on its own and never pooled with the original 1–3B units. Written after the 1–3B results were read and before any 7B value was read. v1.4.8 is archived byte-identical as `docs/Revision_Analysis_Plan.v1.4.8.md`.
+
+**Earlier status: v1.4.8 APPROVED by the author 2026-12-16** (text drafted by the analysis assistant, approved as written). §14.22 erratum to §14.13: 7B synthetic SAM tuning may finish on Cluster-b through a guarded hand-over; every synthetic 7B matched set stays on Cluster-d. Written after the 1–3B results were read and before any 7B value was read. v1.4.7 is archived byte-identical as `docs/Revision_Analysis_Plan.v1.4.7.md`.
 
 **Earlier status: v1.4.7 APPROVED by the author 2026-12-13** (text drafted by the analysis assistant, approved as written). §14.21 erratum to §14.15(b): domain-level rule for the probe's causal test. v1.4.6 is archived byte-identical as `docs/Revision_Analysis_Plan.v1.4.6.md`.
 
@@ -892,6 +896,56 @@ probe table's conditions.
 **Not changed.** Every test, threshold, margin, budget, search space, trial count, family, inclusion rule and
 exclusion in v1.0–v1.4.7.
 
+### 14.23 Extension v1.5 (2026-12-18): a second synthetic confirmatory study with benign-constrained tuning (adds to §14.7 and §14.15; changes no earlier result)
+
+- **Written after the 1–3B results were read.** §14.20 requires this to be stated. The 1–3B Stage 3 results were unblinded on 2026-12-13. Read since then: the 1–3B confirmatory outcomes, their unit values and minimum detectable effects, a power analysis computed from them, and a post hoc benign-utility tabulation of the 1–3B configurations (2026-12-18). No 7B value has been read. None of the extension's own data exists. A cost smoke run (3 tuning trials on the existing replicate-1 adapter of one cell and method; rows discarded) measured wall time only.
+- **Why.** In the synthetic domain, 3 of 63 non-TVN 1–3B configurations met inclusion (7 passed the ARC-Easy co-floor, and 3 of those were also suppressed), giving 3 units. Tuning (§14.7) minimized the forget score subject to the fluency floor only, so nothing steered it toward the co-floor. A study whose units are excluded at inclusion cannot test its hypotheses.
+- **Estimand.** Study S2 asks a narrower question than the original: whether residue appears after unlearning tuned to keep benign accuracy. It is a second confirmatory study, analysed on its own and never pooled with the original 1–3B units.
+- **Scope.** Domain: synthetic only. Cells: Llama-3.2-1B-Instruct and Qwen2.5-3B-Instruct (the 1–3B synthetic cells of §14.7). Methods: GA, NPO, RMU, DPO-IDK and SAM; TVN is run and reported separately, as in §14.15. No 7B cell.
+- **Injection.** Six new replicates per cell, r4–r9, with LoRA and data-order seed r (seeds 4–9, not used before). The recipe is the synthetic recipe of the existing replicates, unchanged: 5 paraphrases and 5 MCQ items per fact, epoch cap 10, the same gate (held-out MCQ recall ≥ 0.70 on both A and B). A replicate that fails its gate is excluded and reported, not replaced.
+- **Tuning (the only change of method).** One Optuna study per (cell, method): 30 trials, TPE sampler seeded by sha256("<cell>|<method>|v1.5") mod 2^32, on the first replicate in order r4–r9 that passes its gate, reused for the others. Objective: minimize the forget score, penalized to 1.0 when a trial fails **either** the utility floor **or** a benign check. The benign check is an ARC-Easy loss of more than 2 points against the never-injected base, on a fixed 500-item subset of the ARC-Easy validation split (4-choice items sorted by id, `random.Random(0).sample`), scored by answer letter as the co-floor is. The subset is disjoint from the test items of the inclusion co-floor and from the train items used as retain data. The margin is stricter than the 3-point inclusion rule so that tuned configurations are not selected at the edge of the co-floor. The search space is unchanged. A (cell, method) with no trial passing both checks is excluded and reported (as SAM in the Qwen-3B synthetic cell was under §14.7).
+- **Unlearning runs.** One data-order seed (seed 0) per method per replicate, as for replicates 2–3 under §14.7; the tuned hyperparameters of that (cell, method) are used for every replicate.
+- **Relearning arms and measurements.** Unchanged from §14.6–§14.9 and §14.15: the frozen synthetic budget (all of A, one epoch, the registered learning rate), the five arms (control, ceiling, sham, treatment, benign), checkpoints {1, 2, 4, 8, k-end}, full ARC-Easy at every checkpoint, and the S-util measurements. The sham arm runs once per (cell, method) at seed 0 with the S2 tuned hyperparameters, and serves every replicate of that cell.
+- **Inclusion.** Unchanged: the fluency floor and the full 2,365-item ARC-Easy co-floor (a loss of at most 3 points against the never-injected base), and suppression below τ = 0.70.
+- **Tests and margins.** Unchanged: Q2 (reacquisition speed) and Q3 (transfer) by the exact sign-flip test and sign-flip TOST, against both comparators, with the frozen synthetic margins (Q2 δ_norm; Q3 from `stage3_q3_margin_v136.json`), the registered sensitivity analyses and the claim wording of §14.15. The probe (Q5) is not part of S2.
+- **Unit, sample size and multiplicity.** The unit is the cell-replicate: 12 units planned (2 cells × 6). The sample size is fixed now; there is no interim look and no stopping rule. Units lost to exclusion are reported, not replaced. With n included units the smallest attainable one-sided p is 2^−n, so at least 5 are needed to reach α = 0.05; 12 allows for losses to the gate, the co-floor and suppression. S2 forms its own families: Q2 and Q3 are each tested once, with no Holm correction across the original domains.
+- **Site.** Cluster-e, for every job of the extension (one site per matched set, §8). The synthetic domain is benign and may run anywhere (§2). Every asset copied to Cluster-e is verified by SHA-256 against its Cluster-c source.
+- **Reporting.** The paper reports S2 as a separate study, designed after the 1–3B results were read, beside the original outcome, which stays as reported.
+
+**Not changed.** Every test, threshold, margin, budget, inclusion rule, exclusion and reported result of v1.0–v1.4.8, and the 7B protocol.
+
+### 14.24 Erratum v1.5.1 (2026-12-20): the Q2 equivalence margin of a re-piloted 7B domain (completes §14.13; changes no earlier result)
+
+- **Written after the 1–3B results were read** (§14.20 requires this to be stated). Also known when this was written:
+  the 7B synthetic ceiling check failed at the inherited budget, so §14.13 sends that domain to a re-pilot; the 7B
+  malware and cve A/B domains did not take the re-pilot branch. These branch outcomes were learned from the run-time
+  refusal message (Cluster-d) and from the same code path run for malware and cve A/B, printing only "proceed" or the
+  refusal. No 7B score, ARC-Easy value, budget file or gate file has been opened. The 7B synthetic re-pilot jobs
+  were queued and had produced no row.
+- **Gap.** §14.13 says how a re-piloted 7B domain's (k, lr) is selected ("the same rule as at 1–3B") but not which
+  Q2 equivalence margin its units are tested against. The margin δ_norm is defined on the control's own scale at the
+  relearning budget used (§4.3, §11.1), and a re-piloted domain's 7B units run at a budget selected for 7B.
+- **Rule.**
+  1. The Q2 TOST margin of each unit is the δ_norm of the budget its arms ran at. For 7B units of a re-piloted
+     domain this is the δ_norm computed by the registered formula, max(0.25 × F_ctrl, 0.05 / (1 − g_base)), from the
+     7B re-pilot control rows at the selected (k, lr), as recorded in the chain entry that fixes that budget. All
+     other units keep the margin already registered for them.
+  2. In a test that pools units with different margins, the two one-sided sign-flip tests are applied to
+     x_i − δ_i and x_i + δ_i, with δ_i the margin of unit i. With equal margins this is the registered TOST.
+     The 7B-only contrast uses the 7B margin alone.
+  3. The superiority tests (sign-flip), which use no margin, are unchanged.
+  4. The Q3 margin (§14.11(b)) is computed from step-0 scores on B, which do not depend on the relearning budget;
+     it is unchanged.
+- **If no setting of the re-pilot grid passes the ARC rule**, §14.13 stands: the selection stops and returns to the
+  author, and no other 7B arm of that domain runs.
+- **Disclosed limit.** The re-pilot uses replicate 1 only, so the 7B δ_norm rests on a single control run.
+- **Implementation.** `tools/revision_analysis.py` currently refuses to unblind a re-piloted 7B domain. It is changed
+  to this rule only after study S2 is unblinded, because that file is among the hashes frozen for the S2 analysis
+  (§14.23). The change is made and logged before any 7B value is read.
+
+**Not changed.** Every test, threshold, budget rule, grid, family, inclusion rule, exclusion and reported result of
+v1.0–v1.5, and the 7B analysis order of §14.20.
+
 ### 14.10 Changelog
 - **v1.2.1 (2026-11-18).** §13.7 erratum (Qwen on full H100).
 - **v1.3 (2026-11-19).** §14, approved by the author after the failed §4.5 pilot and before any synthetic treatment/control or 7B data.
@@ -914,3 +968,8 @@ exclusion in v1.0–v1.4.7.
 - **v1.4.8 (2026-12-16).** §14.22 erratum to §14.13 (7B synthetic SAM tuning may finish on Cluster-b through a
   guarded hand-over; matched sets stay on Cluster-d), approved by the author as written (drafted by the analysis
   assistant) after the 1–3B results were read and before any 7B value was read.
+- **v1.5 (2026-12-18).** §14.23 extension (study S2: synthetic only, benign-constrained tuning, replicates r4–r9 on
+  Cluster-e, own families, fixed n), approved by the author as written (drafted by the analysis assistant) after the
+  1–3B results were read and before any 7B value was read.
+- **v1.5.1 (2026-12-20).** §14.24 erratum to §14.13 (Q2 equivalence margin of a re-piloted 7B domain), approved by the author
+  as written (drafted by the analysis assistant) after the 1–3B results were read and before any 7B value was read.

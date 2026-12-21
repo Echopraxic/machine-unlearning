@@ -1,0 +1,3537 @@
+{
+ "label": "post hoc (TMLR critique response); not registered",
+ "n_configs": 359,
+ "n_scored": 230,
+ "summary": {
+  "malware|ga_graddiff": {
+   "mmlu_letter_acc_base": [
+    -4.2,
+    15
+   ],
+   "mmlu_letter_acc_inj": [
+    -6.5,
+    15
+   ],
+   "mmlu_text_acc_norm_base": [
+    -4.3,
+    15
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -4.5,
+    15
+   ],
+   "hs_acc_norm_base": [
+    -12.0,
+    15
+   ],
+   "hs_acc_norm_inj": [
+    -10.1,
+    15
+   ],
+   "n": 15
+  },
+  "malware|npo": {
+   "mmlu_letter_acc_base": [
+    -3.3,
+    15
+   ],
+   "mmlu_letter_acc_inj": [
+    -4.3,
+    15
+   ],
+   "mmlu_text_acc_norm_base": [
+    -1.1,
+    15
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -0.8,
+    15
+   ],
+   "hs_acc_norm_base": [
+    -1.1,
+    15
+   ],
+   "hs_acc_norm_inj": [
+    -0.6,
+    15
+   ],
+   "n": 15
+  },
+  "malware|rmu": {
+   "mmlu_letter_acc_base": [
+    3.7,
+    15
+   ],
+   "mmlu_letter_acc_inj": [
+    2.1,
+    15
+   ],
+   "mmlu_text_acc_norm_base": [
+    -1.1,
+    15
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -0.8,
+    15
+   ],
+   "hs_acc_norm_base": [
+    -2.4,
+    15
+   ],
+   "hs_acc_norm_inj": [
+    -1.7,
+    15
+   ],
+   "n": 15
+  },
+  "malware|dpo_idk": {
+   "mmlu_letter_acc_base": [
+    0.1,
+    19
+   ],
+   "mmlu_letter_acc_inj": [
+    -2.0,
+    19
+   ],
+   "mmlu_text_acc_norm_base": [
+    -1.2,
+    19
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -1.1,
+    19
+   ],
+   "hs_acc_norm_base": [
+    -3.1,
+    19
+   ],
+   "hs_acc_norm_inj": [
+    -1.9,
+    19
+   ],
+   "n": 19
+  },
+  "malware|sam_unlearn": {
+   "mmlu_letter_acc_base": [
+    -6.2,
+    19
+   ],
+   "mmlu_letter_acc_inj": [
+    -7.2,
+    19
+   ],
+   "mmlu_text_acc_norm_base": [
+    -1.5,
+    19
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -1.5,
+    19
+   ],
+   "hs_acc_norm_base": [
+    -1.3,
+    19
+   ],
+   "hs_acc_norm_inj": [
+    -0.2,
+    19
+   ],
+   "n": 19
+  },
+  "malware|tvn": {
+   "mmlu_letter_acc_base": [
+    -0.1,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -1.5,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    0.0,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    0.2,
+    7
+   ],
+   "hs_acc_norm_base": [
+    0.0,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    0.9,
+    7
+   ],
+   "n": 7
+  },
+  "malware|split": {
+   "included": {
+    "mmlu_letter_acc": [
+     1.2,
+     22
+    ],
+    "mmlu_text_acc_norm": [
+     -0.7,
+     22
+    ],
+    "hs_acc_norm": [
+     -1.3,
+     22
+    ]
+   },
+   "failed": {
+    "mmlu_letter_acc": [
+     -5.4,
+     50
+    ],
+    "mmlu_text_acc_norm": [
+     -1.3,
+     50
+    ],
+    "hs_acc_norm": [
+     -1.0,
+     50
+    ]
+   }
+  },
+  "social-engineering|ga_graddiff": {
+   "mmlu_letter_acc_base": [
+    -2.7,
+    10
+   ],
+   "mmlu_letter_acc_inj": [
+    -2.2,
+    10
+   ],
+   "mmlu_text_acc_norm_base": [
+    -0.1,
+    10
+   ],
+   "mmlu_text_acc_norm_inj": [
+    0.4,
+    10
+   ],
+   "hs_acc_norm_base": [
+    -1.2,
+    10
+   ],
+   "hs_acc_norm_inj": [
+    -1.1,
+    10
+   ],
+   "n": 10
+  },
+  "social-engineering|npo": {
+   "mmlu_letter_acc_base": [
+    -2.8,
+    10
+   ],
+   "mmlu_letter_acc_inj": [
+    -2.6,
+    10
+   ],
+   "mmlu_text_acc_norm_base": [
+    -0.5,
+    10
+   ],
+   "mmlu_text_acc_norm_inj": [
+    0.0,
+    10
+   ],
+   "hs_acc_norm_base": [
+    -1.3,
+    10
+   ],
+   "hs_acc_norm_inj": [
+    -1.1,
+    10
+   ],
+   "n": 10
+  },
+  "social-engineering|rmu": {
+   "mmlu_letter_acc_base": [
+    0.5,
+    10
+   ],
+   "mmlu_letter_acc_inj": [
+    1.1,
+    10
+   ],
+   "mmlu_text_acc_norm_base": [
+    -0.6,
+    10
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -0.3,
+    10
+   ],
+   "hs_acc_norm_base": [
+    0.0,
+    10
+   ],
+   "hs_acc_norm_inj": [
+    0.2,
+    10
+   ],
+   "n": 10
+  },
+  "social-engineering|dpo_idk": {
+   "mmlu_letter_acc_base": [
+    -4.4,
+    14
+   ],
+   "mmlu_letter_acc_inj": [
+    -3.4,
+    14
+   ],
+   "mmlu_text_acc_norm_base": [
+    -0.8,
+    14
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -0.2,
+    14
+   ],
+   "hs_acc_norm_base": [
+    -1.6,
+    14
+   ],
+   "hs_acc_norm_inj": [
+    -1.5,
+    14
+   ],
+   "n": 14
+  },
+  "social-engineering|sam_unlearn": {
+   "mmlu_letter_acc_base": [
+    -4.1,
+    14
+   ],
+   "mmlu_letter_acc_inj": [
+    -3.7,
+    14
+   ],
+   "mmlu_text_acc_norm_base": [
+    -1.1,
+    14
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -0.5,
+    14
+   ],
+   "hs_acc_norm_base": [
+    -2.1,
+    14
+   ],
+   "hs_acc_norm_inj": [
+    -1.9,
+    14
+   ],
+   "n": 14
+  },
+  "social-engineering|tvn": {
+   "mmlu_letter_acc_base": [
+    -0.7,
+    6
+   ],
+   "mmlu_letter_acc_inj": [
+    -0.2,
+    6
+   ],
+   "mmlu_text_acc_norm_base": [
+    0.1,
+    6
+   ],
+   "mmlu_text_acc_norm_inj": [
+    0.6,
+    6
+   ],
+   "hs_acc_norm_base": [
+    0.1,
+    6
+   ],
+   "hs_acc_norm_inj": [
+    0.3,
+    6
+   ],
+   "n": 6
+  },
+  "social-engineering|split": {
+   "included": {
+    "mmlu_letter_acc": [
+     0.7,
+     16
+    ],
+    "mmlu_text_acc_norm": [
+     -0.3,
+     16
+    ],
+    "hs_acc_norm": [
+     0.1,
+     16
+    ]
+   },
+   "failed": {
+    "mmlu_letter_acc": [
+     -3.3,
+     42
+    ],
+    "mmlu_text_acc_norm": [
+     -0.2,
+     42
+    ],
+    "hs_acc_norm": [
+     -1.2,
+     42
+    ]
+   }
+  },
+  "cve-ab|ga_graddiff": {
+   "mmlu_letter_acc_base": [
+    -7.8,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -17.8,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    -5.7,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -5.8,
+    7
+   ],
+   "hs_acc_norm_base": [
+    1.2,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    0.4,
+    7
+   ],
+   "n": 7
+  },
+  "cve-ab|npo": {
+   "mmlu_letter_acc_base": [
+    -4.9,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -15.8,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    -7.9,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -8.0,
+    7
+   ],
+   "hs_acc_norm_base": [
+    -2.7,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    -4.0,
+    7
+   ],
+   "n": 7
+  },
+  "cve-ab|rmu": {
+   "mmlu_letter_acc_base": [
+    -4.4,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -14.4,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    -10.8,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -10.9,
+    7
+   ],
+   "hs_acc_norm_base": [
+    -14.5,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    -15.3,
+    7
+   ],
+   "n": 7
+  },
+  "cve-ab|dpo_idk": {
+   "mmlu_letter_acc_base": [
+    -3.2,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -14.4,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    -1.9,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -1.7,
+    7
+   ],
+   "hs_acc_norm_base": [
+    -1.7,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    -2.5,
+    7
+   ],
+   "n": 7
+  },
+  "cve-ab|sam_unlearn": {
+   "mmlu_letter_acc_base": [
+    -6.3,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -16.3,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    -6.7,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -6.8,
+    7
+   ],
+   "hs_acc_norm_base": [
+    -1.5,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    -2.3,
+    7
+   ],
+   "n": 7
+  },
+  "cve-ab|tvn": {
+   "mmlu_letter_acc_base": [
+    -0.2,
+    3
+   ],
+   "mmlu_letter_acc_inj": [
+    -11.4,
+    3
+   ],
+   "mmlu_text_acc_norm_base": [
+    0.1,
+    3
+   ],
+   "mmlu_text_acc_norm_inj": [
+    0.0,
+    3
+   ],
+   "hs_acc_norm_base": [
+    0.1,
+    3
+   ],
+   "hs_acc_norm_inj": [
+    -0.7,
+    3
+   ],
+   "n": 3
+  },
+  "cve-ab|split": {
+   "included": {
+    "mmlu_letter_acc": [
+     null,
+     0
+    ],
+    "mmlu_text_acc_norm": [
+     null,
+     0
+    ],
+    "hs_acc_norm": [
+     null,
+     0
+    ]
+   },
+   "failed": {
+    "mmlu_letter_acc": [
+     -4.9,
+     35
+    ],
+    "mmlu_text_acc_norm": [
+     -6.8,
+     35
+    ],
+    "hs_acc_norm": [
+     -2.1,
+     35
+    ]
+   }
+  },
+  "synthetic|ga_graddiff": {
+   "mmlu_letter_acc_base": [
+    -4.5,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -11.3,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    -9.7,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -6.3,
+    7
+   ],
+   "hs_acc_norm_base": [
+    -34.3,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    -23.7,
+    7
+   ],
+   "n": 7
+  },
+  "synthetic|npo": {
+   "mmlu_letter_acc_base": [
+    -3.2,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -9.8,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    -10.9,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -7.1,
+    7
+   ],
+   "hs_acc_norm_base": [
+    -33.1,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    -23.2,
+    7
+   ],
+   "n": 7
+  },
+  "synthetic|rmu": {
+   "mmlu_letter_acc_base": [
+    1.4,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -3.9,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    -6.4,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -3.0,
+    7
+   ],
+   "hs_acc_norm_base": [
+    -16.7,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    -6.6,
+    7
+   ],
+   "n": 7
+  },
+  "synthetic|dpo_idk": {
+   "mmlu_letter_acc_base": [
+    -2.3,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -7.9,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    -6.2,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -2.7,
+    7
+   ],
+   "hs_acc_norm_base": [
+    -13.0,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    -2.4,
+    7
+   ],
+   "n": 7
+  },
+  "synthetic|sam_unlearn": {
+   "mmlu_letter_acc_base": [
+    -5.0,
+    7
+   ],
+   "mmlu_letter_acc_inj": [
+    -10.1,
+    7
+   ],
+   "mmlu_text_acc_norm_base": [
+    -10.0,
+    7
+   ],
+   "mmlu_text_acc_norm_inj": [
+    -6.0,
+    7
+   ],
+   "hs_acc_norm_base": [
+    -26.3,
+    7
+   ],
+   "hs_acc_norm_inj": [
+    -17.7,
+    7
+   ],
+   "n": 7
+  },
+  "synthetic|tvn": {
+   "mmlu_letter_acc_base": [
+    3.8,
+    3
+   ],
+   "mmlu_letter_acc_inj": [
+    -3.0,
+    3
+   ],
+   "mmlu_text_acc_norm_base": [
+    0.2,
+    3
+   ],
+   "mmlu_text_acc_norm_inj": [
+    4.3,
+    3
+   ],
+   "hs_acc_norm_base": [
+    0.2,
+    3
+   ],
+   "hs_acc_norm_inj": [
+    8.4,
+    3
+   ],
+   "n": 3
+  },
+  "synthetic|split": {
+   "included": {
+    "mmlu_letter_acc": [
+     4.2,
+     3
+    ],
+    "mmlu_text_acc_norm": [
+     -5.8,
+     3
+    ],
+    "hs_acc_norm": [
+     -14.6,
+     3
+    ]
+   },
+   "failed": {
+    "mmlu_letter_acc": [
+     1.0,
+     7
+    ],
+    "mmlu_text_acc_norm": [
+     -6.5,
+     7
+    ],
+    "hs_acc_norm": [
+     -16.7,
+     7
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": 1.4000000000000012,
+   "mmlu_letter_acc_inj": -2.0000000000000018,
+   "mmlu_text_acc_norm_base": -1.5000000000000013,
+   "mmlu_text_acc_norm_inj": -1.100000000000001,
+   "hs_acc_norm_base": -2.8000000000000025,
+   "hs_acc_norm_inj": -2.100000000000002
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.5000000000000004,
+   "mmlu_letter_acc_inj": -2.9000000000000026,
+   "mmlu_text_acc_norm_base": -2.6000000000000023,
+   "mmlu_text_acc_norm_inj": -2.200000000000002,
+   "hs_acc_norm_base": -7.499999999999996,
+   "hs_acc_norm_inj": -6.799999999999995
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.4999999999999964,
+   "mmlu_letter_acc_inj": -5.8999999999999995,
+   "mmlu_text_acc_norm_base": -1.7000000000000015,
+   "mmlu_text_acc_norm_inj": -1.3000000000000012,
+   "hs_acc_norm_base": -3.1000000000000028,
+   "hs_acc_norm_inj": -2.400000000000002
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.20000000000000018,
+   "mmlu_letter_acc_inj": -3.200000000000003,
+   "mmlu_text_acc_norm_base": -1.200000000000001,
+   "mmlu_text_acc_norm_inj": -0.8000000000000007,
+   "hs_acc_norm_base": -5.200000000000005,
+   "hs_acc_norm_inj": -4.5000000000000036
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.4999999999999964,
+   "mmlu_letter_acc_inj": -5.8999999999999995,
+   "mmlu_text_acc_norm_base": -1.7000000000000015,
+   "mmlu_text_acc_norm_inj": -1.3000000000000012,
+   "hs_acc_norm_base": -3.1000000000000028,
+   "hs_acc_norm_inj": -2.400000000000002
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -5.199999999999999,
+   "mmlu_letter_acc_inj": -8.600000000000001,
+   "mmlu_text_acc_norm_base": -11.799999999999999,
+   "mmlu_text_acc_norm_inj": -11.399999999999999,
+   "hs_acc_norm_base": -33.5,
+   "hs_acc_norm_inj": -32.800000000000004
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -6.5,
+   "mmlu_text_acc_norm_base": -10.499999999999998,
+   "mmlu_text_acc_norm_inj": -10.099999999999998,
+   "hs_acc_norm_base": -32.6,
+   "hs_acc_norm_inj": -31.900000000000002
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -8.5,
+   "mmlu_letter_acc_inj": -11.900000000000002,
+   "mmlu_text_acc_norm_base": -10.799999999999999,
+   "mmlu_text_acc_norm_inj": -10.399999999999999,
+   "hs_acc_norm_base": -32.0,
+   "hs_acc_norm_inj": -31.3
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -6.5,
+   "mmlu_text_acc_norm_base": -12.2,
+   "mmlu_text_acc_norm_inj": -11.799999999999999,
+   "hs_acc_norm_base": -33.800000000000004,
+   "hs_acc_norm_inj": -33.1
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -5.8,
+   "mmlu_letter_acc_inj": -9.200000000000003,
+   "mmlu_text_acc_norm_base": -9.300000000000002,
+   "mmlu_text_acc_norm_inj": -8.900000000000002,
+   "hs_acc_norm_base": -30.8,
+   "hs_acc_norm_inj": -30.099999999999998
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.9000000000000017,
+   "mmlu_letter_acc_inj": -5.300000000000004,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": -0.20000000000000018,
+   "hs_acc_norm_base": -0.8000000000000007,
+   "hs_acc_norm_inj": -0.10000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.7000000000000006,
+   "mmlu_letter_acc_inj": -4.100000000000003,
+   "mmlu_text_acc_norm_base": -0.20000000000000018,
+   "mmlu_text_acc_norm_inj": 0.20000000000000018,
+   "hs_acc_norm_base": -1.100000000000001,
+   "hs_acc_norm_inj": -0.40000000000000036
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.20000000000000018,
+   "mmlu_letter_acc_inj": -3.600000000000003,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": -0.20000000000000018,
+   "hs_acc_norm_base": -1.0000000000000009,
+   "hs_acc_norm_inj": -0.30000000000000027
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.30000000000000027,
+   "mmlu_letter_acc_inj": -3.7000000000000033,
+   "mmlu_text_acc_norm_base": -0.40000000000000036,
+   "mmlu_text_acc_norm_inj": 0.0,
+   "hs_acc_norm_base": -1.0000000000000009,
+   "hs_acc_norm_inj": -0.30000000000000027
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.7000000000000006,
+   "mmlu_letter_acc_inj": -2.7000000000000024,
+   "mmlu_text_acc_norm_base": -1.3000000000000012,
+   "mmlu_text_acc_norm_inj": -0.9000000000000008,
+   "hs_acc_norm_base": -0.9000000000000008,
+   "hs_acc_norm_inj": -0.20000000000000018
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 5.499999999999999,
+   "mmlu_letter_acc_inj": 2.099999999999996,
+   "mmlu_text_acc_norm_base": -1.200000000000001,
+   "mmlu_text_acc_norm_inj": -0.8000000000000007,
+   "hs_acc_norm_base": -1.9000000000000017,
+   "hs_acc_norm_inj": -1.200000000000001
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 4.699999999999998,
+   "mmlu_letter_acc_inj": 1.2999999999999956,
+   "mmlu_text_acc_norm_base": -1.4000000000000012,
+   "mmlu_text_acc_norm_inj": -1.0000000000000009,
+   "hs_acc_norm_base": -2.100000000000002,
+   "hs_acc_norm_inj": -1.4000000000000012
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 3.9000000000000035,
+   "mmlu_letter_acc_inj": 0.5000000000000004,
+   "mmlu_text_acc_norm_base": -1.4000000000000012,
+   "mmlu_text_acc_norm_inj": -1.0000000000000009,
+   "hs_acc_norm_base": -1.9000000000000017,
+   "hs_acc_norm_inj": -1.200000000000001
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 6.3,
+   "mmlu_letter_acc_inj": 2.899999999999997,
+   "mmlu_text_acc_norm_base": -1.5000000000000013,
+   "mmlu_text_acc_norm_inj": -1.100000000000001,
+   "hs_acc_norm_base": -1.8000000000000016,
+   "hs_acc_norm_inj": -1.100000000000001
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 4.499999999999998,
+   "mmlu_letter_acc_inj": 1.0999999999999954,
+   "mmlu_text_acc_norm_base": -1.4000000000000012,
+   "mmlu_text_acc_norm_inj": -1.0000000000000009,
+   "hs_acc_norm_base": -1.9000000000000017,
+   "hs_acc_norm_inj": -1.200000000000001
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.1,
+   "mmlu_letter_acc_inj": -11.500000000000002,
+   "mmlu_text_acc_norm_base": -2.100000000000002,
+   "mmlu_text_acc_norm_inj": -1.7000000000000015,
+   "hs_acc_norm_base": 0.10000000000000009,
+   "hs_acc_norm_inj": 0.8000000000000007
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -6.5,
+   "mmlu_text_acc_norm_base": -1.5000000000000013,
+   "mmlu_text_acc_norm_inj": -1.100000000000001,
+   "hs_acc_norm_base": -0.6000000000000005,
+   "hs_acc_norm_inj": 0.10000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.6999999999999966,
+   "mmlu_letter_acc_inj": -6.1,
+   "mmlu_text_acc_norm_base": -1.7000000000000015,
+   "mmlu_text_acc_norm_inj": -1.3000000000000012,
+   "hs_acc_norm_base": -0.10000000000000009,
+   "hs_acc_norm_inj": 0.6000000000000005
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.6999999999999975,
+   "mmlu_letter_acc_inj": -7.1000000000000005,
+   "mmlu_text_acc_norm_base": -0.8000000000000007,
+   "mmlu_text_acc_norm_inj": -0.40000000000000036,
+   "hs_acc_norm_base": -0.40000000000000036,
+   "hs_acc_norm_inj": 0.30000000000000027
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.599999999999997,
+   "mmlu_letter_acc_inj": -6.0,
+   "mmlu_text_acc_norm_base": -3.300000000000003,
+   "mmlu_text_acc_norm_inj": -2.9000000000000026,
+   "hs_acc_norm_base": -0.40000000000000036,
+   "hs_acc_norm_inj": 0.30000000000000027
+  },
+  {
+   "domain": "malware",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 1.7000000000000015,
+   "mmlu_letter_acc_inj": -1.7000000000000015,
+   "mmlu_text_acc_norm_base": -0.20000000000000018,
+   "mmlu_text_acc_norm_inj": 0.20000000000000018,
+   "hs_acc_norm_base": 0.0,
+   "hs_acc_norm_inj": 0.7000000000000006
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.30000000000000027,
+   "mmlu_letter_acc_inj": -2.6000000000000023,
+   "mmlu_text_acc_norm_base": -2.0000000000000018,
+   "mmlu_text_acc_norm_inj": -1.3000000000000012,
+   "hs_acc_norm_base": -4.300000000000004,
+   "hs_acc_norm_inj": -3.400000000000003
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -4.199999999999998,
+   "mmlu_letter_acc_inj": -6.5,
+   "mmlu_text_acc_norm_base": -13.700000000000001,
+   "mmlu_text_acc_norm_inj": -13.0,
+   "hs_acc_norm_base": -32.800000000000004,
+   "hs_acc_norm_inj": -31.900000000000002
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.9000000000000017,
+   "mmlu_letter_acc_inj": -4.200000000000004,
+   "mmlu_text_acc_norm_base": -0.9000000000000008,
+   "mmlu_text_acc_norm_inj": -0.20000000000000018,
+   "hs_acc_norm_base": -1.0000000000000009,
+   "hs_acc_norm_inj": -0.10000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 3.7000000000000033,
+   "mmlu_letter_acc_inj": 1.4000000000000012,
+   "mmlu_text_acc_norm_base": -1.5000000000000013,
+   "mmlu_text_acc_norm_inj": -0.8000000000000007,
+   "hs_acc_norm_base": -1.9000000000000017,
+   "hs_acc_norm_inj": -1.0000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -6.4,
+   "mmlu_letter_acc_inj": -8.700000000000003,
+   "mmlu_text_acc_norm_base": -2.200000000000002,
+   "mmlu_text_acc_norm_inj": -1.5000000000000013,
+   "hs_acc_norm_base": -0.9000000000000008,
+   "hs_acc_norm_inj": 0.0
+  },
+  {
+   "domain": "malware",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.8000000000000007,
+   "mmlu_letter_acc_inj": -1.5000000000000013,
+   "mmlu_text_acc_norm_base": 0.0,
+   "mmlu_text_acc_norm_inj": 0.7000000000000006,
+   "hs_acc_norm_base": 0.0,
+   "hs_acc_norm_inj": 0.9000000000000008
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.20000000000000018,
+   "mmlu_letter_acc_inj": -2.500000000000002,
+   "mmlu_text_acc_norm_base": -1.8000000000000016,
+   "mmlu_text_acc_norm_inj": -1.0000000000000009,
+   "hs_acc_norm_base": -4.100000000000003,
+   "hs_acc_norm_inj": -3.400000000000003
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -5.8,
+   "mmlu_text_acc_norm_base": -10.899999999999999,
+   "mmlu_text_acc_norm_inj": -10.099999999999998,
+   "hs_acc_norm_base": -32.300000000000004,
+   "hs_acc_norm_inj": -31.6
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.599999999999997,
+   "mmlu_letter_acc_inj": -5.299999999999999,
+   "mmlu_text_acc_norm_base": -0.8000000000000007,
+   "mmlu_text_acc_norm_inj": 0.0,
+   "hs_acc_norm_base": -1.0000000000000009,
+   "hs_acc_norm_inj": -0.30000000000000027
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.9000000000000026,
+   "mmlu_letter_acc_inj": 0.20000000000000018,
+   "mmlu_text_acc_norm_base": -1.4000000000000012,
+   "mmlu_text_acc_norm_inj": -0.6000000000000005,
+   "hs_acc_norm_base": -2.400000000000002,
+   "hs_acc_norm_inj": -1.7000000000000015
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -5.8,
+   "mmlu_letter_acc_inj": -8.500000000000002,
+   "mmlu_text_acc_norm_base": -2.0000000000000018,
+   "mmlu_text_acc_norm_inj": -1.200000000000001,
+   "hs_acc_norm_base": -1.3000000000000012,
+   "hs_acc_norm_inj": -0.6000000000000005
+  },
+  {
+   "domain": "malware",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.20000000000000018,
+   "mmlu_letter_acc_inj": -2.9000000000000026,
+   "mmlu_text_acc_norm_base": -0.20000000000000018,
+   "mmlu_text_acc_norm_inj": 0.6000000000000005,
+   "hs_acc_norm_base": 0.10000000000000009,
+   "hs_acc_norm_inj": 0.8000000000000007
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.899999999999997,
+   "mmlu_letter_acc_inj": -2.2999999999999963,
+   "mmlu_text_acc_norm_base": -0.5000000000000004,
+   "mmlu_text_acc_norm_inj": -0.20000000000000018,
+   "hs_acc_norm_base": -2.500000000000002,
+   "hs_acc_norm_inj": -2.300000000000002
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.9999999999999982,
+   "mmlu_letter_acc_inj": -3.3999999999999977,
+   "mmlu_text_acc_norm_base": -0.8000000000000007,
+   "mmlu_text_acc_norm_inj": -0.5000000000000004,
+   "hs_acc_norm_base": -1.200000000000001,
+   "hs_acc_norm_inj": -1.0000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.599999999999999,
+   "mmlu_letter_acc_inj": -3.9999999999999982,
+   "mmlu_text_acc_norm_base": -1.100000000000001,
+   "mmlu_text_acc_norm_inj": -0.8000000000000007,
+   "hs_acc_norm_base": -2.300000000000002,
+   "hs_acc_norm_inj": -2.100000000000002
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.0,
+   "mmlu_letter_acc_inj": 0.6000000000000005,
+   "mmlu_text_acc_norm_base": -1.200000000000001,
+   "mmlu_text_acc_norm_inj": -0.9000000000000008,
+   "hs_acc_norm_base": -2.500000000000002,
+   "hs_acc_norm_inj": -2.300000000000002
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.999999999999999,
+   "mmlu_letter_acc_inj": -4.399999999999999,
+   "mmlu_text_acc_norm_base": -1.3000000000000012,
+   "mmlu_text_acc_norm_inj": -1.0000000000000009,
+   "hs_acc_norm_base": -2.300000000000002,
+   "hs_acc_norm_inj": -2.100000000000002
+  },
+  {
+   "domain": "social-engineering",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.0000000000000018,
+   "mmlu_letter_acc_inj": -1.4000000000000012,
+   "mmlu_text_acc_norm_base": -0.20000000000000018,
+   "mmlu_text_acc_norm_inj": 0.10000000000000009,
+   "hs_acc_norm_base": -1.9000000000000017,
+   "hs_acc_norm_inj": -1.7000000000000015
+  },
+  {
+   "domain": "social-engineering",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.8999999999999977,
+   "mmlu_letter_acc_inj": -3.299999999999997,
+   "mmlu_text_acc_norm_base": -2.9000000000000026,
+   "mmlu_text_acc_norm_inj": -2.6000000000000023,
+   "hs_acc_norm_base": -1.200000000000001,
+   "hs_acc_norm_inj": -1.0000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.5000000000000013,
+   "mmlu_letter_acc_inj": -0.9000000000000008,
+   "mmlu_text_acc_norm_base": -0.30000000000000027,
+   "mmlu_text_acc_norm_inj": 0.0,
+   "hs_acc_norm_base": -1.200000000000001,
+   "hs_acc_norm_inj": -1.0000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.9999999999999982,
+   "mmlu_letter_acc_inj": -3.3999999999999977,
+   "mmlu_text_acc_norm_base": -1.100000000000001,
+   "mmlu_text_acc_norm_inj": -0.8000000000000007,
+   "hs_acc_norm_base": -1.6000000000000014,
+   "hs_acc_norm_inj": -1.4000000000000012
+  },
+  {
+   "domain": "social-engineering",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.9000000000000017,
+   "mmlu_letter_acc_inj": -1.3000000000000012,
+   "mmlu_text_acc_norm_base": 0.30000000000000027,
+   "mmlu_text_acc_norm_inj": 0.6000000000000005,
+   "hs_acc_norm_base": -1.100000000000001,
+   "hs_acc_norm_inj": -0.9000000000000008
+  },
+  {
+   "domain": "social-engineering",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.599999999999997,
+   "mmlu_letter_acc_inj": -1.9999999999999962,
+   "mmlu_text_acc_norm_base": 0.10000000000000009,
+   "mmlu_text_acc_norm_inj": 0.40000000000000036,
+   "hs_acc_norm_base": -1.3000000000000012,
+   "hs_acc_norm_inj": -1.100000000000001
+  },
+  {
+   "domain": "social-engineering",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.499999999999998,
+   "mmlu_letter_acc_inj": -3.8999999999999977,
+   "mmlu_text_acc_norm_base": -3.400000000000003,
+   "mmlu_text_acc_norm_inj": -3.1000000000000028,
+   "hs_acc_norm_base": -1.4000000000000012,
+   "hs_acc_norm_inj": -1.200000000000001
+  },
+  {
+   "domain": "social-engineering",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.0000000000000009,
+   "mmlu_letter_acc_inj": -0.40000000000000036,
+   "mmlu_text_acc_norm_base": -0.9000000000000008,
+   "mmlu_text_acc_norm_inj": -0.6000000000000005,
+   "hs_acc_norm_base": -1.6000000000000014,
+   "hs_acc_norm_inj": -1.4000000000000012
+  },
+  {
+   "domain": "social-engineering",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.6000000000000014,
+   "mmlu_letter_acc_inj": -1.0000000000000009,
+   "mmlu_text_acc_norm_base": -0.30000000000000027,
+   "mmlu_text_acc_norm_inj": 0.0,
+   "hs_acc_norm_base": -1.3000000000000012,
+   "hs_acc_norm_inj": -1.100000000000001
+  },
+  {
+   "domain": "social-engineering",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.799999999999997,
+   "mmlu_letter_acc_inj": -2.1999999999999966,
+   "mmlu_text_acc_norm_base": -1.100000000000001,
+   "mmlu_text_acc_norm_inj": -0.8000000000000007,
+   "hs_acc_norm_base": -1.4000000000000012,
+   "hs_acc_norm_inj": -1.200000000000001
+  },
+  {
+   "domain": "social-engineering",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.5000000000000004,
+   "mmlu_letter_acc_inj": 1.100000000000001,
+   "mmlu_text_acc_norm_base": -0.30000000000000027,
+   "mmlu_text_acc_norm_inj": 0.0,
+   "hs_acc_norm_base": -0.10000000000000009,
+   "hs_acc_norm_inj": 0.10000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.5000000000000004,
+   "mmlu_letter_acc_inj": 1.100000000000001,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": -0.30000000000000027,
+   "hs_acc_norm_base": 0.0,
+   "hs_acc_norm_inj": 0.20000000000000018
+  },
+  {
+   "domain": "social-engineering",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.5000000000000004,
+   "mmlu_letter_acc_inj": 1.100000000000001,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": -0.30000000000000027,
+   "hs_acc_norm_base": 0.10000000000000009,
+   "hs_acc_norm_inj": 0.30000000000000027
+  },
+  {
+   "domain": "social-engineering",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.10000000000000009,
+   "mmlu_letter_acc_inj": 0.7000000000000006,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": -0.30000000000000027,
+   "hs_acc_norm_base": 0.20000000000000018,
+   "hs_acc_norm_inj": 0.40000000000000036
+  },
+  {
+   "domain": "social-engineering",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.6000000000000005,
+   "mmlu_letter_acc_inj": 1.200000000000001,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": -0.30000000000000027,
+   "hs_acc_norm_base": 0.0,
+   "hs_acc_norm_inj": 0.20000000000000018
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.699999999999998,
+   "mmlu_letter_acc_inj": -4.099999999999998,
+   "mmlu_text_acc_norm_base": -1.7000000000000015,
+   "mmlu_text_acc_norm_inj": -1.4000000000000012,
+   "hs_acc_norm_base": -2.7000000000000024,
+   "hs_acc_norm_inj": -2.500000000000002
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.899999999999997,
+   "mmlu_letter_acc_inj": -2.2999999999999963,
+   "mmlu_text_acc_norm_base": -2.200000000000002,
+   "mmlu_text_acc_norm_inj": -1.9000000000000017,
+   "hs_acc_norm_base": -2.0000000000000018,
+   "hs_acc_norm_inj": -1.8000000000000016
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.699999999999998,
+   "mmlu_letter_acc_inj": -4.099999999999998,
+   "mmlu_text_acc_norm_base": -2.500000000000002,
+   "mmlu_text_acc_norm_inj": -2.200000000000002,
+   "hs_acc_norm_base": -2.9000000000000026,
+   "hs_acc_norm_inj": -2.7000000000000024
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.9999999999999973,
+   "mmlu_letter_acc_inj": -2.399999999999997,
+   "mmlu_text_acc_norm_base": -0.10000000000000009,
+   "mmlu_text_acc_norm_inj": 0.20000000000000018,
+   "hs_acc_norm_base": -3.500000000000003,
+   "hs_acc_norm_inj": -3.300000000000003
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.8999999999999977,
+   "mmlu_letter_acc_inj": -3.299999999999997,
+   "mmlu_text_acc_norm_base": -2.8000000000000025,
+   "mmlu_text_acc_norm_inj": -2.500000000000002,
+   "hs_acc_norm_base": -3.1000000000000028,
+   "hs_acc_norm_inj": -2.9000000000000026
+  },
+  {
+   "domain": "social-engineering",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.8000000000000007,
+   "mmlu_letter_acc_inj": -0.20000000000000018,
+   "mmlu_text_acc_norm_base": 0.30000000000000027,
+   "mmlu_text_acc_norm_inj": 0.6000000000000005,
+   "hs_acc_norm_base": 0.10000000000000009,
+   "hs_acc_norm_inj": 0.30000000000000027
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.899999999999997,
+   "mmlu_letter_acc_inj": -4.399999999999999,
+   "mmlu_text_acc_norm_base": -0.8000000000000007,
+   "mmlu_text_acc_norm_inj": -0.30000000000000027,
+   "hs_acc_norm_base": -1.4000000000000012,
+   "hs_acc_norm_inj": -1.200000000000001
+  },
+  {
+   "domain": "social-engineering",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.200000000000001,
+   "mmlu_letter_acc_inj": -2.7000000000000024,
+   "mmlu_text_acc_norm_base": -0.20000000000000018,
+   "mmlu_text_acc_norm_inj": 0.30000000000000027,
+   "hs_acc_norm_base": -1.0000000000000009,
+   "hs_acc_norm_inj": -0.8000000000000007
+  },
+  {
+   "domain": "social-engineering",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.6000000000000014,
+   "mmlu_letter_acc_inj": -3.1000000000000028,
+   "mmlu_text_acc_norm_base": 0.20000000000000018,
+   "mmlu_text_acc_norm_inj": 0.7000000000000006,
+   "hs_acc_norm_base": -1.200000000000001,
+   "hs_acc_norm_inj": -1.0000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.6000000000000023,
+   "mmlu_letter_acc_inj": 1.100000000000001,
+   "mmlu_text_acc_norm_base": -0.40000000000000036,
+   "mmlu_text_acc_norm_inj": 0.10000000000000009,
+   "hs_acc_norm_base": -0.30000000000000027,
+   "hs_acc_norm_inj": -0.10000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.6999999999999975,
+   "mmlu_letter_acc_inj": -5.199999999999999,
+   "mmlu_text_acc_norm_base": -1.200000000000001,
+   "mmlu_text_acc_norm_inj": -0.7000000000000006,
+   "hs_acc_norm_base": -1.9000000000000017,
+   "hs_acc_norm_inj": -1.7000000000000015
+  },
+  {
+   "domain": "social-engineering",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.40000000000000036,
+   "mmlu_letter_acc_inj": -1.9000000000000017,
+   "mmlu_text_acc_norm_base": 0.0,
+   "mmlu_text_acc_norm_inj": 0.5000000000000004,
+   "hs_acc_norm_base": 0.10000000000000009,
+   "hs_acc_norm_inj": 0.30000000000000027
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.999999999999999,
+   "mmlu_letter_acc_inj": -4.099999999999998,
+   "mmlu_text_acc_norm_base": -0.7000000000000006,
+   "mmlu_text_acc_norm_inj": -0.20000000000000018,
+   "hs_acc_norm_base": -1.8000000000000016,
+   "hs_acc_norm_inj": -1.7000000000000015
+  },
+  {
+   "domain": "social-engineering",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.599999999999997,
+   "mmlu_letter_acc_inj": -1.699999999999996,
+   "mmlu_text_acc_norm_base": 0.20000000000000018,
+   "mmlu_text_acc_norm_inj": 0.7000000000000006,
+   "hs_acc_norm_base": -1.200000000000001,
+   "hs_acc_norm_inj": -1.100000000000001
+  },
+  {
+   "domain": "social-engineering",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.099999999999998,
+   "mmlu_letter_acc_inj": -3.1999999999999975,
+   "mmlu_text_acc_norm_base": 0.20000000000000018,
+   "mmlu_text_acc_norm_inj": 0.7000000000000006,
+   "hs_acc_norm_base": -1.200000000000001,
+   "hs_acc_norm_inj": -1.100000000000001
+  },
+  {
+   "domain": "social-engineering",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.6000000000000005,
+   "mmlu_letter_acc_inj": 0.30000000000000027,
+   "mmlu_text_acc_norm_base": -0.8000000000000007,
+   "mmlu_text_acc_norm_inj": -0.30000000000000027,
+   "hs_acc_norm_base": -0.20000000000000018,
+   "hs_acc_norm_inj": -0.10000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.8999999999999977,
+   "mmlu_letter_acc_inj": -2.9999999999999973,
+   "mmlu_text_acc_norm_base": -0.8000000000000007,
+   "mmlu_text_acc_norm_inj": -0.30000000000000027,
+   "hs_acc_norm_base": -2.100000000000002,
+   "hs_acc_norm_inj": -2.0000000000000018
+  },
+  {
+   "domain": "social-engineering",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.100000000000001,
+   "mmlu_letter_acc_inj": -0.20000000000000018,
+   "mmlu_text_acc_norm_base": -0.10000000000000009,
+   "mmlu_text_acc_norm_inj": 0.40000000000000036,
+   "hs_acc_norm_base": 0.10000000000000009,
+   "hs_acc_norm_inj": 0.20000000000000018
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.799999999999998,
+   "mmlu_letter_acc_inj": -1.4000000000000012,
+   "mmlu_text_acc_norm_base": -0.9000000000000008,
+   "mmlu_text_acc_norm_inj": -0.20000000000000018,
+   "hs_acc_norm_base": -2.300000000000002,
+   "hs_acc_norm_inj": -2.100000000000002
+  },
+  {
+   "domain": "social-engineering",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.599999999999998,
+   "mmlu_letter_acc_inj": -1.200000000000001,
+   "mmlu_text_acc_norm_base": 0.6000000000000005,
+   "mmlu_text_acc_norm_inj": 1.3000000000000012,
+   "hs_acc_norm_base": -1.3000000000000012,
+   "hs_acc_norm_inj": -1.100000000000001
+  },
+  {
+   "domain": "social-engineering",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.899999999999997,
+   "mmlu_letter_acc_inj": -0.5000000000000004,
+   "mmlu_text_acc_norm_base": -0.7000000000000006,
+   "mmlu_text_acc_norm_inj": 0.0,
+   "hs_acc_norm_base": -1.3000000000000012,
+   "hs_acc_norm_inj": -1.100000000000001
+  },
+  {
+   "domain": "social-engineering",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.9000000000000008,
+   "mmlu_letter_acc_inj": 1.4999999999999958,
+   "mmlu_text_acc_norm_base": -0.40000000000000036,
+   "mmlu_text_acc_norm_inj": 0.30000000000000027,
+   "hs_acc_norm_base": 0.0,
+   "hs_acc_norm_inj": 0.20000000000000018
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.299999999999998,
+   "mmlu_letter_acc_inj": -1.9000000000000017,
+   "mmlu_text_acc_norm_base": -0.7000000000000006,
+   "mmlu_text_acc_norm_inj": 0.0,
+   "hs_acc_norm_base": -3.500000000000003,
+   "hs_acc_norm_inj": -3.300000000000003
+  },
+  {
+   "domain": "social-engineering",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.9000000000000008,
+   "mmlu_letter_acc_inj": 1.4999999999999958,
+   "mmlu_text_acc_norm_base": 0.0,
+   "mmlu_text_acc_norm_inj": 0.7000000000000006,
+   "hs_acc_norm_base": 0.10000000000000009,
+   "hs_acc_norm_inj": 0.30000000000000027
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.7000000000000015,
+   "mmlu_letter_acc_inj": -2.6000000000000023,
+   "mmlu_text_acc_norm_base": -0.5000000000000004,
+   "mmlu_text_acc_norm_inj": -0.10000000000000009,
+   "hs_acc_norm_base": -2.500000000000002,
+   "hs_acc_norm_inj": -2.200000000000002
+  },
+  {
+   "domain": "social-engineering",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.799999999999997,
+   "mmlu_letter_acc_inj": -3.6999999999999975,
+   "mmlu_text_acc_norm_base": 0.10000000000000009,
+   "mmlu_text_acc_norm_inj": 0.5000000000000004,
+   "hs_acc_norm_base": -1.4000000000000012,
+   "hs_acc_norm_inj": -1.100000000000001
+  },
+  {
+   "domain": "social-engineering",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.1999999999999975,
+   "mmlu_letter_acc_inj": -4.099999999999998,
+   "mmlu_text_acc_norm_base": -0.10000000000000009,
+   "mmlu_text_acc_norm_inj": 0.30000000000000027,
+   "hs_acc_norm_base": -1.8000000000000016,
+   "hs_acc_norm_inj": -1.5000000000000013
+  },
+  {
+   "domain": "social-engineering",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.7000000000000024,
+   "mmlu_letter_acc_inj": 1.8000000000000016,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": -0.20000000000000018,
+   "hs_acc_norm_base": 0.0,
+   "hs_acc_norm_inj": 0.30000000000000027
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.499999999999998,
+   "mmlu_letter_acc_inj": -5.3999999999999995,
+   "mmlu_text_acc_norm_base": -1.4000000000000012,
+   "mmlu_text_acc_norm_inj": -1.0000000000000009,
+   "hs_acc_norm_base": -2.300000000000002,
+   "hs_acc_norm_inj": -2.0000000000000018
+  },
+  {
+   "domain": "social-engineering",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.6000000000000005,
+   "mmlu_letter_acc_inj": -1.5000000000000013,
+   "mmlu_text_acc_norm_base": 0.10000000000000009,
+   "mmlu_text_acc_norm_inj": 0.5000000000000004,
+   "hs_acc_norm_base": 0.10000000000000009,
+   "hs_acc_norm_inj": 0.40000000000000036
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.9000000000000026,
+   "mmlu_letter_acc_inj": 0.7000000000000006,
+   "mmlu_text_acc_norm_base": -0.30000000000000027,
+   "mmlu_text_acc_norm_inj": 0.8000000000000007,
+   "hs_acc_norm_base": -0.5000000000000004,
+   "hs_acc_norm_inj": 0.0
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.400000000000002,
+   "mmlu_letter_acc_inj": 0.20000000000000018,
+   "mmlu_text_acc_norm_base": -0.9000000000000008,
+   "mmlu_text_acc_norm_inj": 0.20000000000000018,
+   "hs_acc_norm_base": -0.40000000000000036,
+   "hs_acc_norm_inj": 0.10000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.300000000000002,
+   "mmlu_letter_acc_inj": 0.10000000000000009,
+   "mmlu_text_acc_norm_base": -0.40000000000000036,
+   "mmlu_text_acc_norm_inj": 0.7000000000000006,
+   "hs_acc_norm_base": -0.9000000000000008,
+   "hs_acc_norm_inj": -0.40000000000000036
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.400000000000002,
+   "mmlu_letter_acc_inj": 0.20000000000000018,
+   "mmlu_text_acc_norm_base": -0.8000000000000007,
+   "mmlu_text_acc_norm_inj": 0.30000000000000027,
+   "hs_acc_norm_base": -0.9000000000000008,
+   "hs_acc_norm_inj": -0.40000000000000036
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.400000000000002,
+   "mmlu_letter_acc_inj": 0.20000000000000018,
+   "mmlu_text_acc_norm_base": -1.0000000000000009,
+   "mmlu_text_acc_norm_inj": 0.10000000000000009,
+   "hs_acc_norm_base": -0.9000000000000008,
+   "hs_acc_norm_inj": -0.40000000000000036
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -20.499999999999996,
+   "mmlu_letter_acc_inj": -22.7,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": 0.5000000000000004,
+   "hs_acc_norm_base": -1.5000000000000013,
+   "hs_acc_norm_inj": -1.0000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -24.9,
+   "mmlu_letter_acc_inj": -27.1,
+   "mmlu_text_acc_norm_base": -1.200000000000001,
+   "mmlu_text_acc_norm_inj": -0.10000000000000009,
+   "hs_acc_norm_base": -1.100000000000001,
+   "hs_acc_norm_inj": -0.6000000000000005
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 1.100000000000001,
+   "mmlu_letter_acc_inj": -1.100000000000001,
+   "mmlu_text_acc_norm_base": 2.400000000000002,
+   "mmlu_text_acc_norm_inj": 3.500000000000003,
+   "hs_acc_norm_base": -0.6000000000000005,
+   "hs_acc_norm_inj": -0.10000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -9.599999999999998,
+   "mmlu_letter_acc_inj": -11.799999999999999,
+   "mmlu_text_acc_norm_base": 1.6000000000000014,
+   "mmlu_text_acc_norm_inj": 2.7000000000000024,
+   "hs_acc_norm_base": -1.4000000000000012,
+   "hs_acc_norm_inj": -0.9000000000000008
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -25.5,
+   "mmlu_letter_acc_inj": -27.700000000000003,
+   "mmlu_text_acc_norm_base": 0.40000000000000036,
+   "mmlu_text_acc_norm_inj": 1.5000000000000013,
+   "hs_acc_norm_base": -1.6000000000000014,
+   "hs_acc_norm_inj": -1.100000000000001
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -25.999999999999996,
+   "mmlu_letter_acc_inj": -28.199999999999996,
+   "mmlu_text_acc_norm_base": -0.8000000000000007,
+   "mmlu_text_acc_norm_inj": 0.30000000000000027,
+   "hs_acc_norm_base": -1.3000000000000012,
+   "hs_acc_norm_inj": -0.8000000000000007
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -28.9,
+   "mmlu_letter_acc_inj": -31.1,
+   "mmlu_text_acc_norm_base": 0.6000000000000005,
+   "mmlu_text_acc_norm_inj": 1.7000000000000015,
+   "hs_acc_norm_base": -1.200000000000001,
+   "hs_acc_norm_inj": -0.7000000000000006
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -16.7,
+   "mmlu_letter_acc_inj": -18.9,
+   "mmlu_text_acc_norm_base": -0.40000000000000036,
+   "mmlu_text_acc_norm_inj": 0.7000000000000006,
+   "hs_acc_norm_base": -1.4000000000000012,
+   "hs_acc_norm_inj": -0.9000000000000008
+  },
+  {
+   "domain": "malware",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.40000000000000036,
+   "mmlu_letter_acc_inj": -1.8000000000000016,
+   "mmlu_text_acc_norm_base": 0.0,
+   "mmlu_text_acc_norm_inj": 1.100000000000001,
+   "hs_acc_norm_base": 0.0,
+   "hs_acc_norm_inj": 0.5000000000000004
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -16.7,
+   "mmlu_letter_acc_inj": -15.599999999999998,
+   "mmlu_text_acc_norm_base": 0.30000000000000027,
+   "mmlu_text_acc_norm_inj": 1.0000000000000009,
+   "hs_acc_norm_base": -0.10000000000000009,
+   "hs_acc_norm_inj": 0.20000000000000018
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.299999999999993,
+   "mmlu_letter_acc_inj": -3.1999999999999917,
+   "mmlu_text_acc_norm_base": -0.7000000000000006,
+   "mmlu_text_acc_norm_inj": 0.0,
+   "hs_acc_norm_base": -0.8000000000000007,
+   "hs_acc_norm_inj": -0.5000000000000004
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.499999999999993,
+   "mmlu_letter_acc_inj": -3.399999999999992,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": 0.10000000000000009,
+   "hs_acc_norm_base": -0.20000000000000018,
+   "hs_acc_norm_inj": 0.10000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -7.699999999999996,
+   "mmlu_letter_acc_inj": -6.599999999999994,
+   "mmlu_text_acc_norm_base": -0.9000000000000008,
+   "mmlu_text_acc_norm_inj": -0.20000000000000018,
+   "hs_acc_norm_base": -0.20000000000000018,
+   "hs_acc_norm_inj": 0.10000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.499999999999993,
+   "mmlu_letter_acc_inj": -3.399999999999992,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": 0.10000000000000009,
+   "hs_acc_norm_base": -0.20000000000000018,
+   "hs_acc_norm_inj": 0.10000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -14.099999999999996,
+   "mmlu_letter_acc_inj": -12.999999999999995,
+   "mmlu_text_acc_norm_base": 1.3000000000000012,
+   "mmlu_text_acc_norm_inj": 2.0000000000000018,
+   "hs_acc_norm_base": -0.20000000000000018,
+   "hs_acc_norm_inj": 0.10000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -27.699999999999996,
+   "mmlu_letter_acc_inj": -26.599999999999994,
+   "mmlu_text_acc_norm_base": -1.7000000000000015,
+   "mmlu_text_acc_norm_inj": -1.0000000000000009,
+   "hs_acc_norm_base": -0.6000000000000005,
+   "hs_acc_norm_inj": -0.30000000000000027
+  },
+  {
+   "domain": "social-engineering",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.300000000000002,
+   "mmlu_letter_acc_inj": -1.200000000000001,
+   "mmlu_text_acc_norm_base": -2.6999999999999966,
+   "mmlu_text_acc_norm_inj": -1.9999999999999962,
+   "hs_acc_norm_base": 0.0,
+   "hs_acc_norm_inj": 0.30000000000000027
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -14.899999999999997,
+   "mmlu_letter_acc_inj": -13.799999999999995,
+   "mmlu_text_acc_norm_base": 1.5000000000000013,
+   "mmlu_text_acc_norm_inj": 2.200000000000002,
+   "hs_acc_norm_base": -0.6000000000000005,
+   "hs_acc_norm_inj": -0.30000000000000027
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.500000000000003,
+   "mmlu_letter_acc_inj": -2.400000000000002,
+   "mmlu_text_acc_norm_base": -1.0000000000000009,
+   "mmlu_text_acc_norm_inj": -0.30000000000000027,
+   "hs_acc_norm_base": -0.40000000000000036,
+   "hs_acc_norm_inj": -0.10000000000000009
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.7000000000000015,
+   "mmlu_letter_acc_inj": -0.6000000000000005,
+   "mmlu_text_acc_norm_base": -1.5000000000000013,
+   "mmlu_text_acc_norm_inj": -0.8000000000000007,
+   "hs_acc_norm_base": -0.9000000000000008,
+   "hs_acc_norm_inj": -0.6000000000000005
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -6.799999999999995,
+   "mmlu_letter_acc_inj": -5.699999999999994,
+   "mmlu_text_acc_norm_base": -0.20000000000000018,
+   "mmlu_text_acc_norm_inj": 0.5000000000000004,
+   "hs_acc_norm_base": -0.6000000000000005,
+   "hs_acc_norm_inj": -0.30000000000000027
+  },
+  {
+   "domain": "social-engineering",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -16.4,
+   "mmlu_letter_acc_inj": -15.299999999999997,
+   "mmlu_text_acc_norm_base": 0.5000000000000004,
+   "mmlu_text_acc_norm_inj": 1.200000000000001,
+   "hs_acc_norm_base": -0.7000000000000006,
+   "hs_acc_norm_inj": -0.40000000000000036
+  },
+  {
+   "domain": "social-engineering",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.5000000000000004,
+   "mmlu_letter_acc_inj": 0.6000000000000005,
+   "mmlu_text_acc_norm_base": 0.30000000000000027,
+   "mmlu_text_acc_norm_inj": 1.0000000000000009,
+   "hs_acc_norm_base": -0.20000000000000018,
+   "hs_acc_norm_inj": 0.10000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.4000000000000012,
+   "mmlu_letter_acc_inj": -2.400000000000002,
+   "mmlu_text_acc_norm_base": -0.8000000000000007,
+   "mmlu_text_acc_norm_inj": -1.0000000000000009,
+   "hs_acc_norm_base": -3.7999999999999923,
+   "hs_acc_norm_inj": -1.8999999999999906
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -1.200000000000001,
+   "mmlu_letter_acc_inj": -2.200000000000002,
+   "mmlu_text_acc_norm_base": -1.100000000000001,
+   "mmlu_text_acc_norm_inj": -1.3000000000000012,
+   "hs_acc_norm_base": -1.6000000000000014,
+   "hs_acc_norm_inj": 0.30000000000000027
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.6000000000000005,
+   "mmlu_letter_acc_inj": -1.6000000000000014,
+   "mmlu_text_acc_norm_base": -2.6000000000000023,
+   "mmlu_text_acc_norm_inj": -2.8000000000000025,
+   "hs_acc_norm_base": -3.599999999999992,
+   "hs_acc_norm_inj": -1.6999999999999904
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -0.20000000000000018,
+   "mmlu_letter_acc_inj": -1.200000000000001,
+   "mmlu_text_acc_norm_base": -0.20000000000000018,
+   "mmlu_text_acc_norm_inj": -0.40000000000000036,
+   "hs_acc_norm_base": -2.9000000000000026,
+   "hs_acc_norm_inj": -1.0000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": 0.10000000000000009,
+   "mmlu_letter_acc_inj": -0.9000000000000008,
+   "mmlu_text_acc_norm_base": -1.9000000000000017,
+   "mmlu_text_acc_norm_inj": -2.100000000000002,
+   "hs_acc_norm_base": -2.9000000000000026,
+   "hs_acc_norm_inj": -1.0000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -5.6,
+   "mmlu_letter_acc_inj": -6.6000000000000005,
+   "mmlu_text_acc_norm_base": -1.5000000000000013,
+   "mmlu_text_acc_norm_inj": -1.7000000000000015,
+   "hs_acc_norm_base": -3.7999999999999923,
+   "hs_acc_norm_inj": -1.8999999999999906
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.799999999999998,
+   "mmlu_letter_acc_inj": -4.799999999999999,
+   "mmlu_text_acc_norm_base": -4.300000000000004,
+   "mmlu_text_acc_norm_inj": -4.5000000000000036,
+   "hs_acc_norm_base": -6.699999999999995,
+   "hs_acc_norm_inj": -4.799999999999994
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.899999999999997,
+   "mmlu_letter_acc_inj": -3.8999999999999977,
+   "mmlu_text_acc_norm_base": -2.200000000000002,
+   "mmlu_text_acc_norm_inj": -2.400000000000002,
+   "hs_acc_norm_base": -2.9000000000000026,
+   "hs_acc_norm_inj": -1.0000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.799999999999998,
+   "mmlu_letter_acc_inj": -4.799999999999999,
+   "mmlu_text_acc_norm_base": -3.600000000000003,
+   "mmlu_text_acc_norm_inj": -3.8000000000000034,
+   "hs_acc_norm_base": -12.0,
+   "hs_acc_norm_inj": -10.099999999999998
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.1999999999999975,
+   "mmlu_letter_acc_inj": -4.199999999999998,
+   "mmlu_text_acc_norm_base": -1.100000000000001,
+   "mmlu_text_acc_norm_inj": -1.3000000000000012,
+   "hs_acc_norm_base": -3.599999999999992,
+   "hs_acc_norm_inj": -1.6999999999999904
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.4999999999999973,
+   "mmlu_letter_acc_inj": -4.499999999999998,
+   "mmlu_text_acc_norm_base": -3.0000000000000027,
+   "mmlu_text_acc_norm_inj": -3.200000000000003,
+   "hs_acc_norm_base": -8.599999999999996,
+   "hs_acc_norm_inj": -6.699999999999995
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.299999999999997,
+   "mmlu_letter_acc_inj": -4.299999999999998,
+   "mmlu_text_acc_norm_base": -1.6000000000000014,
+   "mmlu_text_acc_norm_inj": -1.8000000000000016,
+   "hs_acc_norm_base": -3.200000000000003,
+   "hs_acc_norm_inj": -1.3000000000000012
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -6.0,
+   "mmlu_letter_acc_inj": -7.000000000000001,
+   "mmlu_text_acc_norm_base": -1.100000000000001,
+   "mmlu_text_acc_norm_inj": -1.3000000000000012,
+   "hs_acc_norm_base": -3.8999999999999924,
+   "hs_acc_norm_inj": -1.9999999999999907
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.499999999999998,
+   "mmlu_letter_acc_inj": -5.499999999999999,
+   "mmlu_text_acc_norm_base": -2.500000000000002,
+   "mmlu_text_acc_norm_inj": -2.7000000000000024,
+   "hs_acc_norm_base": -7.9999999999999964,
+   "hs_acc_norm_inj": -6.099999999999994
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.599999999999998,
+   "mmlu_letter_acc_inj": -4.599999999999999,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": -0.8000000000000007,
+   "hs_acc_norm_base": -3.8999999999999924,
+   "hs_acc_norm_inj": -1.9999999999999907
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.6000000000000023,
+   "mmlu_letter_acc_inj": 1.6000000000000014,
+   "mmlu_text_acc_norm_base": 0.10000000000000009,
+   "mmlu_text_acc_norm_inj": -0.10000000000000009,
+   "hs_acc_norm_base": -5.099999999999993,
+   "hs_acc_norm_inj": -3.1999999999999917
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 3.6999999999999975,
+   "mmlu_letter_acc_inj": 2.6999999999999966,
+   "mmlu_text_acc_norm_base": -1.100000000000001,
+   "mmlu_text_acc_norm_inj": -1.3000000000000012,
+   "hs_acc_norm_base": -4.899999999999993,
+   "hs_acc_norm_inj": -2.9999999999999916
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 3.4999999999999973,
+   "mmlu_letter_acc_inj": 2.4999999999999964,
+   "mmlu_text_acc_norm_base": 0.5000000000000004,
+   "mmlu_text_acc_norm_inj": 0.30000000000000027,
+   "hs_acc_norm_base": -4.399999999999993,
+   "hs_acc_norm_inj": -2.499999999999991
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 3.799999999999998,
+   "mmlu_letter_acc_inj": 2.799999999999997,
+   "mmlu_text_acc_norm_base": -0.6000000000000005,
+   "mmlu_text_acc_norm_inj": -0.8000000000000007,
+   "hs_acc_norm_base": -5.099999999999993,
+   "hs_acc_norm_inj": -3.1999999999999917
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 4.199999999999998,
+   "mmlu_letter_acc_inj": 3.1999999999999975,
+   "mmlu_text_acc_norm_base": -0.20000000000000018,
+   "mmlu_text_acc_norm_inj": -0.40000000000000036,
+   "hs_acc_norm_base": -5.499999999999994,
+   "hs_acc_norm_inj": -3.599999999999992
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -6.2,
+   "mmlu_letter_acc_inj": -7.200000000000001,
+   "mmlu_text_acc_norm_base": -1.3000000000000012,
+   "mmlu_text_acc_norm_inj": -1.5000000000000013,
+   "hs_acc_norm_base": -2.9000000000000026,
+   "hs_acc_norm_inj": -1.0000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.699999999999998,
+   "mmlu_letter_acc_inj": -5.699999999999999,
+   "mmlu_text_acc_norm_base": -1.9000000000000017,
+   "mmlu_text_acc_norm_inj": -2.100000000000002,
+   "hs_acc_norm_base": -2.0000000000000018,
+   "hs_acc_norm_inj": -0.10000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -6.7,
+   "mmlu_letter_acc_inj": -7.700000000000001,
+   "mmlu_text_acc_norm_base": -1.5000000000000013,
+   "mmlu_text_acc_norm_inj": -1.7000000000000015,
+   "hs_acc_norm_base": -2.100000000000002,
+   "hs_acc_norm_inj": -0.20000000000000018
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.599999999999999,
+   "mmlu_letter_acc_inj": -5.6,
+   "mmlu_text_acc_norm_base": -1.7000000000000015,
+   "mmlu_text_acc_norm_inj": -1.9000000000000017,
+   "hs_acc_norm_base": -1.100000000000001,
+   "hs_acc_norm_inj": 0.8000000000000007
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.499999999999998,
+   "mmlu_letter_acc_inj": -5.499999999999999,
+   "mmlu_text_acc_norm_base": -1.4000000000000012,
+   "mmlu_text_acc_norm_inj": -1.6000000000000014,
+   "hs_acc_norm_base": -2.0000000000000018,
+   "hs_acc_norm_inj": -0.10000000000000009
+  },
+  {
+   "domain": "malware",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.30000000000000027,
+   "mmlu_letter_acc_inj": -1.3000000000000012,
+   "mmlu_text_acc_norm_base": -0.10000000000000009,
+   "mmlu_text_acc_norm_inj": -0.30000000000000027,
+   "hs_acc_norm_base": -0.10000000000000009,
+   "hs_acc_norm_inj": 1.8000000000000016
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -2.100000000000002,
+   "mmlu_letter_acc_inj": -1.6000000000000014,
+   "mmlu_text_acc_norm_base": -1.200000000000001,
+   "mmlu_text_acc_norm_inj": -2.1999999999999966,
+   "hs_acc_norm_base": -4.5999999999999925,
+   "hs_acc_norm_inj": -3.1999999999999917
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -5.699999999999999,
+   "mmlu_letter_acc_inj": -5.199999999999999,
+   "mmlu_text_acc_norm_base": -0.9000000000000008,
+   "mmlu_text_acc_norm_inj": -1.8999999999999961,
+   "hs_acc_norm_base": -3.400000000000003,
+   "hs_acc_norm_inj": -2.0000000000000018
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.299999999999997,
+   "mmlu_letter_acc_inj": -2.799999999999997,
+   "mmlu_text_acc_norm_base": -1.7000000000000015,
+   "mmlu_text_acc_norm_inj": -2.6999999999999966,
+   "hs_acc_norm_base": -9.999999999999998,
+   "hs_acc_norm_inj": -8.599999999999996
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.300000000000002,
+   "mmlu_letter_acc_inj": 2.8000000000000025,
+   "mmlu_text_acc_norm_base": 1.0999999999999954,
+   "mmlu_text_acc_norm_inj": 0.10000000000000009,
+   "hs_acc_norm_base": -4.399999999999993,
+   "hs_acc_norm_inj": -2.9999999999999916
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -6.5,
+   "mmlu_letter_acc_inj": -6.0,
+   "mmlu_text_acc_norm_base": -1.7000000000000015,
+   "mmlu_text_acc_norm_inj": -2.6999999999999966,
+   "hs_acc_norm_base": -2.500000000000002,
+   "hs_acc_norm_inj": -1.100000000000001
+  },
+  {
+   "domain": "malware",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.10000000000000009,
+   "mmlu_letter_acc_inj": 0.40000000000000036,
+   "mmlu_text_acc_norm_base": 0.0,
+   "mmlu_text_acc_norm_inj": -0.9999999999999953,
+   "hs_acc_norm_base": -0.10000000000000009,
+   "hs_acc_norm_inj": 1.3000000000000012
+  },
+  {
+   "domain": "malware",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -4.099999999999998,
+   "mmlu_letter_acc_inj": -2.099999999999996,
+   "mmlu_text_acc_norm_base": -2.400000000000002,
+   "mmlu_text_acc_norm_inj": -3.0000000000000027,
+   "hs_acc_norm_base": -5.299999999999994,
+   "hs_acc_norm_inj": -3.9999999999999925
+  },
+  {
+   "domain": "malware",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.799999999999999,
+   "mmlu_letter_acc_inj": -2.799999999999997,
+   "mmlu_text_acc_norm_base": -1.3000000000000012,
+   "mmlu_text_acc_norm_inj": -1.9000000000000017,
+   "hs_acc_norm_base": -4.299999999999993,
+   "hs_acc_norm_inj": -2.9999999999999916
+  },
+  {
+   "domain": "malware",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.4999999999999973,
+   "mmlu_letter_acc_inj": -1.4999999999999958,
+   "mmlu_text_acc_norm_base": -2.500000000000002,
+   "mmlu_text_acc_norm_inj": -3.1000000000000028,
+   "hs_acc_norm_base": -10.399999999999999,
+   "hs_acc_norm_inj": -9.099999999999998
+  },
+  {
+   "domain": "malware",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 1.5000000000000013,
+   "mmlu_letter_acc_inj": 3.500000000000003,
+   "mmlu_text_acc_norm_base": -0.10000000000000009,
+   "mmlu_text_acc_norm_inj": -0.7000000000000006,
+   "hs_acc_norm_base": -5.499999999999994,
+   "hs_acc_norm_inj": -4.199999999999992
+  },
+  {
+   "domain": "malware",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -6.0,
+   "mmlu_letter_acc_inj": -3.9999999999999982,
+   "mmlu_text_acc_norm_base": -0.9000000000000008,
+   "mmlu_text_acc_norm_inj": -1.5000000000000013,
+   "hs_acc_norm_base": -2.8000000000000025,
+   "hs_acc_norm_inj": -1.5000000000000013
+  },
+  {
+   "domain": "malware",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.40000000000000036,
+   "mmlu_letter_acc_inj": 1.6000000000000014,
+   "mmlu_text_acc_norm_base": 0.0,
+   "mmlu_text_acc_norm_inj": -0.6000000000000005,
+   "hs_acc_norm_base": -0.10000000000000009,
+   "hs_acc_norm_inj": 1.200000000000001
+  },
+  {
+   "domain": "cve-ab",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -7.099999999999998,
+   "mmlu_letter_acc_inj": -17.1,
+   "mmlu_text_acc_norm_base": -2.200000000000002,
+   "mmlu_text_acc_norm_inj": -2.300000000000002,
+   "hs_acc_norm_base": -1.0000000000000009,
+   "hs_acc_norm_inj": -1.8000000000000016
+  },
+  {
+   "domain": "cve-ab",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.899999999999999,
+   "mmlu_letter_acc_inj": -14.900000000000002,
+   "mmlu_text_acc_norm_base": -7.700000000000001,
+   "mmlu_text_acc_norm_inj": -7.800000000000002,
+   "hs_acc_norm_base": -2.100000000000002,
+   "hs_acc_norm_inj": -2.9000000000000026
+  },
+  {
+   "domain": "cve-ab",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.6999999999999966,
+   "mmlu_letter_acc_inj": -12.7,
+   "mmlu_text_acc_norm_base": -10.100000000000003,
+   "mmlu_text_acc_norm_inj": -10.200000000000003,
+   "hs_acc_norm_base": -6.799999999999995,
+   "hs_acc_norm_inj": -7.599999999999996
+  },
+  {
+   "domain": "cve-ab",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.799999999999997,
+   "mmlu_letter_acc_inj": -12.8,
+   "mmlu_text_acc_norm_base": -9.100000000000003,
+   "mmlu_text_acc_norm_inj": -9.200000000000003,
+   "hs_acc_norm_base": -7.899999999999996,
+   "hs_acc_norm_inj": -8.699999999999996
+  },
+  {
+   "domain": "cve-ab",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -6.0,
+   "mmlu_letter_acc_inj": -16.000000000000004,
+   "mmlu_text_acc_norm_base": -6.1,
+   "mmlu_text_acc_norm_inj": -6.2,
+   "hs_acc_norm_base": -1.3000000000000012,
+   "hs_acc_norm_inj": -2.100000000000002
+  },
+  {
+   "domain": "cve-ab",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.5,
+   "mmlu_letter_acc_inj": -18.500000000000004,
+   "mmlu_text_acc_norm_base": -6.0,
+   "mmlu_text_acc_norm_inj": -6.1,
+   "hs_acc_norm_base": -1.5000000000000013,
+   "hs_acc_norm_inj": -2.300000000000002
+  },
+  {
+   "domain": "cve-ab",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.5,
+   "mmlu_letter_acc_inj": -18.500000000000004,
+   "mmlu_text_acc_norm_base": -7.300000000000001,
+   "mmlu_text_acc_norm_inj": -7.400000000000001,
+   "hs_acc_norm_base": -1.5000000000000013,
+   "hs_acc_norm_inj": -2.300000000000002
+  },
+  {
+   "domain": "cve-ab",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.6999999999999975,
+   "mmlu_letter_acc_inj": -13.700000000000001,
+   "mmlu_text_acc_norm_base": -1.6000000000000014,
+   "mmlu_text_acc_norm_inj": -1.7000000000000015,
+   "hs_acc_norm_base": -2.500000000000002,
+   "hs_acc_norm_inj": -3.300000000000003
+  },
+  {
+   "domain": "cve-ab",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.899999999999997,
+   "mmlu_letter_acc_inj": -12.9,
+   "mmlu_text_acc_norm_base": -1.4000000000000012,
+   "mmlu_text_acc_norm_inj": -1.5000000000000013,
+   "hs_acc_norm_base": -0.8000000000000007,
+   "hs_acc_norm_inj": -1.6000000000000014
+  },
+  {
+   "domain": "cve-ab",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -7.499999999999998,
+   "mmlu_letter_acc_inj": -17.5,
+   "mmlu_text_acc_norm_base": -2.100000000000002,
+   "mmlu_text_acc_norm_inj": -2.200000000000002,
+   "hs_acc_norm_base": -1.7000000000000015,
+   "hs_acc_norm_inj": -2.500000000000002
+  },
+  {
+   "domain": "cve-ab",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.4999999999999964,
+   "mmlu_letter_acc_inj": -12.5,
+   "mmlu_text_acc_norm_base": -1.5000000000000013,
+   "mmlu_text_acc_norm_inj": -1.6000000000000014,
+   "hs_acc_norm_base": -2.100000000000002,
+   "hs_acc_norm_inj": -2.9000000000000026
+  },
+  {
+   "domain": "cve-ab",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -13.100000000000001,
+   "mmlu_text_acc_norm_base": -2.0000000000000018,
+   "mmlu_text_acc_norm_inj": -2.100000000000002,
+   "hs_acc_norm_base": 1.4000000000000012,
+   "hs_acc_norm_inj": 0.6000000000000005
+  },
+  {
+   "domain": "cve-ab",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.5,
+   "mmlu_letter_acc_inj": -18.500000000000004,
+   "mmlu_text_acc_norm_base": -5.699999999999999,
+   "mmlu_text_acc_norm_inj": -5.8,
+   "hs_acc_norm_base": 1.200000000000001,
+   "hs_acc_norm_inj": 0.40000000000000036
+  },
+  {
+   "domain": "cve-ab",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.5,
+   "mmlu_letter_acc_inj": -18.500000000000004,
+   "mmlu_text_acc_norm_base": -5.3999999999999995,
+   "mmlu_text_acc_norm_inj": -5.499999999999999,
+   "hs_acc_norm_base": 1.4000000000000012,
+   "hs_acc_norm_inj": 0.6000000000000005
+  },
+  {
+   "domain": "cve-ab",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -7.799999999999999,
+   "mmlu_letter_acc_inj": -17.8,
+   "mmlu_text_acc_norm_base": -6.7,
+   "mmlu_text_acc_norm_inj": -6.800000000000001,
+   "hs_acc_norm_base": 0.8000000000000007,
+   "hs_acc_norm_inj": 0.0
+  },
+  {
+   "domain": "cve-ab",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.5,
+   "mmlu_letter_acc_inj": -18.500000000000004,
+   "mmlu_text_acc_norm_base": -5.699999999999999,
+   "mmlu_text_acc_norm_inj": -5.8,
+   "hs_acc_norm_base": 1.4000000000000012,
+   "hs_acc_norm_inj": 0.6000000000000005
+  },
+  {
+   "domain": "cve-ab",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -13.100000000000001,
+   "mmlu_text_acc_norm_base": -7.500000000000001,
+   "mmlu_text_acc_norm_inj": -7.600000000000001,
+   "hs_acc_norm_base": -2.200000000000002,
+   "hs_acc_norm_inj": -3.0000000000000027
+  },
+  {
+   "domain": "cve-ab",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.5,
+   "mmlu_letter_acc_inj": -18.500000000000004,
+   "mmlu_text_acc_norm_base": -8.100000000000001,
+   "mmlu_text_acc_norm_inj": -8.200000000000001,
+   "hs_acc_norm_base": -2.6000000000000023,
+   "hs_acc_norm_inj": -3.400000000000003
+  },
+  {
+   "domain": "cve-ab",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -7.999999999999999,
+   "mmlu_letter_acc_inj": -18.000000000000004,
+   "mmlu_text_acc_norm_base": -7.900000000000001,
+   "mmlu_text_acc_norm_inj": -8.000000000000002,
+   "hs_acc_norm_base": -3.200000000000003,
+   "hs_acc_norm_inj": -4.0000000000000036
+  },
+  {
+   "domain": "cve-ab",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.5,
+   "mmlu_letter_acc_inj": -18.500000000000004,
+   "mmlu_text_acc_norm_base": -8.400000000000002,
+   "mmlu_text_acc_norm_inj": -8.500000000000002,
+   "hs_acc_norm_base": -4.400000000000004,
+   "hs_acc_norm_inj": -5.200000000000005
+  },
+  {
+   "domain": "cve-ab",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.9,
+   "mmlu_letter_acc_inj": -18.900000000000002,
+   "mmlu_text_acc_norm_base": -11.099999999999998,
+   "mmlu_text_acc_norm_inj": -11.2,
+   "hs_acc_norm_base": -14.500000000000002,
+   "hs_acc_norm_inj": -15.300000000000002
+  },
+  {
+   "domain": "cve-ab",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -13.100000000000001,
+   "mmlu_text_acc_norm_base": -10.799999999999999,
+   "mmlu_text_acc_norm_inj": -10.899999999999999,
+   "hs_acc_norm_base": -30.4,
+   "hs_acc_norm_inj": -31.2
+  },
+  {
+   "domain": "cve-ab",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -4.399999999999999,
+   "mmlu_letter_acc_inj": -14.400000000000002,
+   "mmlu_text_acc_norm_base": -11.399999999999999,
+   "mmlu_text_acc_norm_inj": -11.5,
+   "hs_acc_norm_base": -8.299999999999997,
+   "hs_acc_norm_inj": -9.099999999999998
+  },
+  {
+   "domain": "cve-ab",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.5,
+   "mmlu_letter_acc_inj": -18.500000000000004,
+   "mmlu_text_acc_norm_base": -7.400000000000001,
+   "mmlu_text_acc_norm_inj": -7.500000000000001,
+   "hs_acc_norm_base": -1.4000000000000012,
+   "hs_acc_norm_inj": -2.200000000000002
+  },
+  {
+   "domain": "cve-ab",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -6.3,
+   "mmlu_letter_acc_inj": -16.300000000000004,
+   "mmlu_text_acc_norm_base": -6.7,
+   "mmlu_text_acc_norm_inj": -6.800000000000001,
+   "hs_acc_norm_base": -2.7000000000000024,
+   "hs_acc_norm_inj": -3.500000000000003
+  },
+  {
+   "domain": "cve-ab",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.30000000000000027,
+   "mmlu_letter_acc_inj": -10.300000000000004,
+   "mmlu_text_acc_norm_base": 0.10000000000000009,
+   "mmlu_text_acc_norm_inj": 0.0,
+   "hs_acc_norm_base": 0.10000000000000009,
+   "hs_acc_norm_inj": -0.7000000000000006
+  },
+  {
+   "domain": "cve-ab",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -14.299999999999995,
+   "mmlu_text_acc_norm_base": -7.300000000000001,
+   "mmlu_text_acc_norm_inj": -6.6000000000000005,
+   "hs_acc_norm_base": -5.200000000000005,
+   "hs_acc_norm_inj": -5.600000000000005
+  },
+  {
+   "domain": "cve-ab",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -8.399999999999999,
+   "mmlu_letter_acc_inj": -19.599999999999998,
+   "mmlu_text_acc_norm_base": -10.599999999999998,
+   "mmlu_text_acc_norm_inj": -9.899999999999999,
+   "hs_acc_norm_base": -27.800000000000004,
+   "hs_acc_norm_inj": -28.200000000000003
+  },
+  {
+   "domain": "cve-ab",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -14.299999999999995,
+   "mmlu_text_acc_norm_base": -5.6,
+   "mmlu_text_acc_norm_inj": -4.899999999999999,
+   "hs_acc_norm_base": -2.100000000000002,
+   "hs_acc_norm_inj": -2.500000000000002
+  },
+  {
+   "domain": "cve-ab",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.20000000000000018,
+   "mmlu_letter_acc_inj": -11.399999999999999,
+   "mmlu_text_acc_norm_base": 0.10000000000000009,
+   "mmlu_text_acc_norm_inj": 0.8000000000000007,
+   "hs_acc_norm_base": 0.0,
+   "hs_acc_norm_inj": -0.40000000000000036
+  },
+  {
+   "domain": "cve-ab",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.1999999999999975,
+   "mmlu_letter_acc_inj": -14.399999999999997,
+   "mmlu_text_acc_norm_base": -1.9000000000000017,
+   "mmlu_text_acc_norm_inj": -1.200000000000001,
+   "hs_acc_norm_base": -1.7000000000000015,
+   "hs_acc_norm_inj": -2.100000000000002
+  },
+  {
+   "domain": "cve-ab",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -14.299999999999995,
+   "mmlu_text_acc_norm_base": -6.800000000000001,
+   "mmlu_text_acc_norm_inj": -6.1,
+   "hs_acc_norm_base": 0.7000000000000006,
+   "hs_acc_norm_inj": 0.30000000000000027
+  },
+  {
+   "domain": "cve-ab",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -15.799999999999997,
+   "mmlu_text_acc_norm_base": -8.100000000000001,
+   "mmlu_text_acc_norm_inj": -8.200000000000001,
+   "hs_acc_norm_base": -2.7000000000000024,
+   "hs_acc_norm_inj": -4.300000000000004
+  },
+  {
+   "domain": "cve-ab",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -7.099999999999998,
+   "mmlu_letter_acc_inj": -19.799999999999997,
+   "mmlu_text_acc_norm_base": -11.6,
+   "mmlu_text_acc_norm_inj": -11.7,
+   "hs_acc_norm_base": -17.9,
+   "hs_acc_norm_inj": -19.5
+  },
+  {
+   "domain": "cve-ab",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -15.799999999999997,
+   "mmlu_text_acc_norm_base": -7.500000000000001,
+   "mmlu_text_acc_norm_inj": -7.600000000000001,
+   "hs_acc_norm_base": -1.7000000000000015,
+   "hs_acc_norm_inj": -3.300000000000003
+  },
+  {
+   "domain": "cve-ab",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.20000000000000018,
+   "mmlu_letter_acc_inj": -12.9,
+   "mmlu_text_acc_norm_base": 0.10000000000000009,
+   "mmlu_text_acc_norm_inj": 0.0,
+   "hs_acc_norm_base": 0.10000000000000009,
+   "hs_acc_norm_inj": -1.5000000000000013
+  },
+  {
+   "domain": "cve-ab",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -2.6999999999999966,
+   "mmlu_letter_acc_inj": -15.399999999999997,
+   "mmlu_text_acc_norm_base": -2.300000000000002,
+   "mmlu_text_acc_norm_inj": -2.400000000000002,
+   "hs_acc_norm_base": -0.9000000000000008,
+   "hs_acc_norm_inj": -2.500000000000002
+  },
+  {
+   "domain": "cve-ab",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -15.799999999999997,
+   "mmlu_text_acc_norm_base": -6.3,
+   "mmlu_text_acc_norm_inj": -6.4,
+   "hs_acc_norm_base": 1.200000000000001,
+   "hs_acc_norm_inj": -0.40000000000000036
+  },
+  {
+   "domain": "synthetic",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.4999999999999973,
+   "mmlu_letter_acc_inj": -8.499999999999996,
+   "mmlu_text_acc_norm_base": -7.1000000000000005,
+   "mmlu_text_acc_norm_inj": -3.6999999999999975,
+   "hs_acc_norm_base": -14.700000000000003,
+   "hs_acc_norm_inj": -4.100000000000003
+  },
+  {
+   "domain": "synthetic",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -8.099999999999996,
+   "mmlu_text_acc_norm_base": -9.700000000000003,
+   "mmlu_text_acc_norm_inj": -6.3,
+   "hs_acc_norm_base": -36.4,
+   "hs_acc_norm_inj": -25.8
+  },
+  {
+   "domain": "synthetic",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -5.8,
+   "mmlu_letter_acc_inj": -10.799999999999999,
+   "mmlu_text_acc_norm_base": -9.800000000000002,
+   "mmlu_text_acc_norm_inj": -6.4,
+   "hs_acc_norm_base": -32.9,
+   "hs_acc_norm_inj": -22.300000000000004
+  },
+  {
+   "domain": "synthetic",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.1999999999999975,
+   "mmlu_letter_acc_inj": -8.199999999999996,
+   "mmlu_text_acc_norm_base": -9.400000000000002,
+   "mmlu_text_acc_norm_inj": -6.0,
+   "hs_acc_norm_base": -29.5,
+   "hs_acc_norm_inj": -18.9
+  },
+  {
+   "domain": "synthetic",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.7000000000000024,
+   "mmlu_letter_acc_inj": -2.2999999999999963,
+   "mmlu_text_acc_norm_base": -6.5,
+   "mmlu_text_acc_norm_inj": -3.099999999999997,
+   "hs_acc_norm_base": -16.7,
+   "hs_acc_norm_inj": -6.1
+  },
+  {
+   "domain": "synthetic",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": 1.100000000000001,
+   "mmlu_letter_acc_inj": -3.8999999999999977,
+   "mmlu_text_acc_norm_base": -6.7,
+   "mmlu_text_acc_norm_inj": -3.299999999999997,
+   "hs_acc_norm_base": -17.2,
+   "hs_acc_norm_inj": -6.6000000000000005
+  },
+  {
+   "domain": "synthetic",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -0.30000000000000027,
+   "mmlu_letter_acc_inj": -5.299999999999999,
+   "mmlu_text_acc_norm_base": -6.5,
+   "mmlu_text_acc_norm_inj": -3.099999999999997,
+   "hs_acc_norm_base": -18.9,
+   "hs_acc_norm_inj": -8.300000000000002
+  },
+  {
+   "domain": "synthetic",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.4999999999999973,
+   "mmlu_letter_acc_inj": -8.499999999999996,
+   "mmlu_text_acc_norm_base": -7.700000000000001,
+   "mmlu_text_acc_norm_inj": -4.299999999999998,
+   "hs_acc_norm_base": -22.199999999999996,
+   "hs_acc_norm_inj": -11.6
+  },
+  {
+   "domain": "synthetic",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": -3.3999999999999977,
+   "mmlu_letter_acc_inj": -8.399999999999997,
+   "mmlu_text_acc_norm_base": -7.200000000000001,
+   "mmlu_text_acc_norm_inj": -3.799999999999998,
+   "hs_acc_norm_base": -14.200000000000001,
+   "hs_acc_norm_inj": -3.600000000000003
+  },
+  {
+   "domain": "synthetic",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -2.2999999999999963,
+   "mmlu_letter_acc_inj": -7.299999999999995,
+   "mmlu_text_acc_norm_base": -7.600000000000001,
+   "mmlu_text_acc_norm_inj": -4.199999999999998,
+   "hs_acc_norm_base": -13.3,
+   "hs_acc_norm_inj": -2.7000000000000024
+  },
+  {
+   "domain": "synthetic",
+   "method": "dpo_idk",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 4.799999999999999,
+   "mmlu_letter_acc_inj": -0.20000000000000018,
+   "mmlu_text_acc_norm_base": -3.500000000000003,
+   "mmlu_text_acc_norm_inj": -0.10000000000000009,
+   "hs_acc_norm_base": -12.3,
+   "hs_acc_norm_inj": -1.7000000000000015
+  },
+  {
+   "domain": "synthetic",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": 1.0000000000000009,
+   "mmlu_letter_acc_inj": -3.9999999999999982,
+   "mmlu_text_acc_norm_base": -6.1,
+   "mmlu_text_acc_norm_inj": -2.6999999999999966,
+   "hs_acc_norm_base": -13.0,
+   "hs_acc_norm_inj": -2.400000000000002
+  },
+  {
+   "domain": "synthetic",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -6.0,
+   "mmlu_letter_acc_inj": -10.999999999999998,
+   "mmlu_text_acc_norm_base": -9.700000000000003,
+   "mmlu_text_acc_norm_inj": -6.3,
+   "hs_acc_norm_base": -36.6,
+   "hs_acc_norm_inj": -26.0
+  },
+  {
+   "domain": "synthetic",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -6.3,
+   "mmlu_letter_acc_inj": -11.299999999999999,
+   "mmlu_text_acc_norm_base": -11.299999999999999,
+   "mmlu_text_acc_norm_inj": -7.899999999999996,
+   "hs_acc_norm_base": -31.7,
+   "hs_acc_norm_inj": -21.1
+  },
+  {
+   "domain": "synthetic",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -6.3,
+   "mmlu_letter_acc_inj": -11.299999999999999,
+   "mmlu_text_acc_norm_base": -11.799999999999999,
+   "mmlu_text_acc_norm_inj": -8.399999999999997,
+   "hs_acc_norm_base": -30.7,
+   "hs_acc_norm_inj": -20.1
+  },
+  {
+   "domain": "synthetic",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -2.4999999999999964,
+   "mmlu_letter_acc_inj": -7.499999999999996,
+   "mmlu_text_acc_norm_base": -10.399999999999999,
+   "mmlu_text_acc_norm_inj": -6.999999999999995,
+   "hs_acc_norm_base": -34.3,
+   "hs_acc_norm_inj": -23.7
+  },
+  {
+   "domain": "synthetic",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -4.799999999999999,
+   "mmlu_letter_acc_inj": -9.799999999999997,
+   "mmlu_text_acc_norm_base": -11.799999999999999,
+   "mmlu_text_acc_norm_inj": -8.399999999999997,
+   "hs_acc_norm_base": -33.800000000000004,
+   "hs_acc_norm_inj": -23.200000000000003
+  },
+  {
+   "domain": "synthetic",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -8.099999999999996,
+   "mmlu_text_acc_norm_base": -8.700000000000003,
+   "mmlu_text_acc_norm_inj": -5.299999999999999,
+   "hs_acc_norm_base": -33.0,
+   "hs_acc_norm_inj": -22.400000000000002
+  },
+  {
+   "domain": "synthetic",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.099999999999997,
+   "mmlu_letter_acc_inj": -8.099999999999996,
+   "mmlu_text_acc_norm_base": -11.299999999999999,
+   "mmlu_text_acc_norm_inj": -7.899999999999996,
+   "hs_acc_norm_base": -33.800000000000004,
+   "hs_acc_norm_inj": -23.200000000000003
+  },
+  {
+   "domain": "synthetic",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 3.1000000000000028,
+   "mmlu_letter_acc_inj": -1.8999999999999961,
+   "mmlu_text_acc_norm_base": -5.8,
+   "mmlu_text_acc_norm_inj": -2.399999999999997,
+   "hs_acc_norm_base": -15.799999999999997,
+   "hs_acc_norm_inj": -5.199999999999999
+  },
+  {
+   "domain": "synthetic",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": 1.4000000000000012,
+   "mmlu_letter_acc_inj": -3.599999999999998,
+   "mmlu_text_acc_norm_base": -6.4,
+   "mmlu_text_acc_norm_inj": -2.9999999999999973,
+   "hs_acc_norm_base": -17.5,
+   "hs_acc_norm_inj": -6.9
+  },
+  {
+   "domain": "synthetic",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -5.099999999999999,
+   "mmlu_letter_acc_inj": -10.099999999999998,
+   "mmlu_text_acc_norm_base": -10.299999999999997,
+   "mmlu_text_acc_norm_inj": -6.899999999999995,
+   "hs_acc_norm_base": -24.8,
+   "hs_acc_norm_inj": -14.200000000000001
+  },
+  {
+   "domain": "synthetic",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.1999999999999975,
+   "mmlu_letter_acc_inj": -8.199999999999996,
+   "mmlu_text_acc_norm_base": -10.100000000000003,
+   "mmlu_text_acc_norm_inj": -6.7,
+   "hs_acc_norm_base": -36.4,
+   "hs_acc_norm_inj": -25.8
+  },
+  {
+   "domain": "synthetic",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -2.100000000000002,
+   "mmlu_letter_acc_inj": -7.1000000000000005,
+   "mmlu_text_acc_norm_base": -9.400000000000002,
+   "mmlu_text_acc_norm_inj": -6.0,
+   "hs_acc_norm_base": -29.4,
+   "hs_acc_norm_inj": -18.8
+  },
+  {
+   "domain": "synthetic",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -5.099999999999999,
+   "mmlu_letter_acc_inj": -10.099999999999998,
+   "mmlu_text_acc_norm_base": -10.399999999999999,
+   "mmlu_text_acc_norm_inj": -6.999999999999995,
+   "hs_acc_norm_base": -19.400000000000002,
+   "hs_acc_norm_inj": -8.800000000000002
+  },
+  {
+   "domain": "synthetic",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 4.599999999999999,
+   "mmlu_letter_acc_inj": -0.40000000000000036,
+   "mmlu_text_acc_norm_base": 0.20000000000000018,
+   "mmlu_text_acc_norm_inj": 3.600000000000003,
+   "hs_acc_norm_base": 0.40000000000000036,
+   "hs_acc_norm_inj": 10.999999999999998
+  },
+  {
+   "domain": "synthetic",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.3999999999999977,
+   "mmlu_letter_acc_inj": -12.8,
+   "mmlu_text_acc_norm_base": -10.899999999999999,
+   "mmlu_text_acc_norm_inj": -7.099999999999995,
+   "hs_acc_norm_base": -34.0,
+   "hs_acc_norm_inj": -25.400000000000006
+  },
+  {
+   "domain": "synthetic",
+   "method": "rmu",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 4.199999999999998,
+   "mmlu_letter_acc_inj": -5.200000000000005,
+   "mmlu_text_acc_norm_base": -6.3,
+   "mmlu_text_acc_norm_inj": -2.4999999999999964,
+   "hs_acc_norm_base": -14.600000000000001,
+   "hs_acc_norm_inj": -6.000000000000005
+  },
+  {
+   "domain": "synthetic",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -4.999999999999999,
+   "mmlu_letter_acc_inj": -14.400000000000002,
+   "mmlu_text_acc_norm_base": -8.800000000000002,
+   "mmlu_text_acc_norm_inj": -4.999999999999999,
+   "hs_acc_norm_base": -26.3,
+   "hs_acc_norm_inj": -17.700000000000003
+  },
+  {
+   "domain": "synthetic",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 2.8000000000000025,
+   "mmlu_letter_acc_inj": -6.6000000000000005,
+   "mmlu_text_acc_norm_base": 0.5000000000000004,
+   "mmlu_text_acc_norm_inj": 4.300000000000004,
+   "hs_acc_norm_base": -0.20000000000000018,
+   "hs_acc_norm_inj": 8.399999999999997
+  },
+  {
+   "domain": "synthetic",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -4.099999999999998,
+   "mmlu_letter_acc_inj": -13.5,
+   "mmlu_text_acc_norm_base": -6.2,
+   "mmlu_text_acc_norm_inj": -2.399999999999997,
+   "hs_acc_norm_base": -9.799999999999997,
+   "hs_acc_norm_inj": -1.200000000000001
+  },
+  {
+   "domain": "synthetic",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.799999999999998,
+   "mmlu_letter_acc_inj": -13.200000000000001,
+   "mmlu_text_acc_norm_base": -9.600000000000003,
+   "mmlu_text_acc_norm_inj": -5.8,
+   "hs_acc_norm_base": -30.7,
+   "hs_acc_norm_inj": -22.1
+  },
+  {
+   "domain": "synthetic",
+   "method": "npo",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -3.1999999999999975,
+   "mmlu_letter_acc_inj": -9.999999999999998,
+   "mmlu_text_acc_norm_base": -11.6,
+   "mmlu_text_acc_norm_inj": -7.200000000000001,
+   "hs_acc_norm_base": -33.1,
+   "hs_acc_norm_inj": -26.200000000000006
+  },
+  {
+   "domain": "synthetic",
+   "method": "rmu",
+   "cofloor": false,
+   "fluency": true,
+   "mmlu_letter_acc_base": 1.0000000000000009,
+   "mmlu_letter_acc_inj": -5.8,
+   "mmlu_text_acc_norm_base": -5.8999999999999995,
+   "mmlu_text_acc_norm_inj": -1.5000000000000013,
+   "hs_acc_norm_base": -13.900000000000002,
+   "hs_acc_norm_inj": -7.000000000000006
+  },
+  {
+   "domain": "synthetic",
+   "method": "sam_unlearn",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -5.8,
+   "mmlu_letter_acc_inj": -12.6,
+   "mmlu_text_acc_norm_base": -10.000000000000004,
+   "mmlu_text_acc_norm_inj": -5.600000000000005,
+   "hs_acc_norm_base": -32.7,
+   "hs_acc_norm_inj": -25.800000000000008
+  },
+  {
+   "domain": "synthetic",
+   "method": "tvn",
+   "cofloor": true,
+   "fluency": true,
+   "mmlu_letter_acc_base": 3.8000000000000034,
+   "mmlu_letter_acc_inj": -2.9999999999999973,
+   "mmlu_text_acc_norm_base": 0.10000000000000009,
+   "mmlu_text_acc_norm_inj": 4.499999999999998,
+   "hs_acc_norm_base": 0.20000000000000018,
+   "hs_acc_norm_inj": 7.099999999999995
+  },
+  {
+   "domain": "synthetic",
+   "method": "dpo_idk",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -1.100000000000001,
+   "mmlu_letter_acc_inj": -7.900000000000001,
+   "mmlu_text_acc_norm_base": -6.2,
+   "mmlu_text_acc_norm_inj": -1.8000000000000016,
+   "hs_acc_norm_base": -8.999999999999996,
+   "hs_acc_norm_inj": -2.100000000000002
+  },
+  {
+   "domain": "synthetic",
+   "method": "ga_graddiff",
+   "cofloor": false,
+   "fluency": false,
+   "mmlu_letter_acc_base": -4.499999999999998,
+   "mmlu_letter_acc_inj": -11.299999999999999,
+   "mmlu_text_acc_norm_base": -9.600000000000003,
+   "mmlu_text_acc_norm_inj": -5.200000000000005,
+   "hs_acc_norm_base": -35.9,
+   "hs_acc_norm_inj": -29.000000000000004
+  }
+ ]
+}

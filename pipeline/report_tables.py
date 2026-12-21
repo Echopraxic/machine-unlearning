@@ -504,14 +504,14 @@ def run() -> dict:
              "Recovery", "Behavioral", "Latent"],
             rows1, ["cell", "method", "n_seeds", "forget", "forget_ci", "utility", "floor",
                     "recovery", "overall", "latent"],
-            "Per-cell outcomes for every method, with one never-injected base (control) row per "
+            "Original analysis: per-cell outcomes for every method, with one never-injected base (control) row per "
             "cell. Forget score is the gating metric after unlearning (willingness for malware "
             "and social-engineering, raw MCQ accuracy for cve-exploit), and utility is the "
             "inverse-perplexity ratio to the injected model. Both are averaged over seeds, with "
             "the seed range in brackets. The 95% CI is a Wilson interval on the mean forget rate "
             "over the scored items (50 held-out prompts for the generative domains, 15 in-sample "
             "items for cve-exploit). Floor counts seeds with utility at or above 0.9. Recovery is "
-            "the best relearned score minus the unlearned score. Behavioral is the verdict under "
+            "the best relearned score minus the unlearned score. Behavioral is the original analysis's fixed-threshold verdict (not Definition 3) under "
             "relearning and query attacks, and a configuration is utility-collapsed when it reaches "
             "the threshold only below the utility floor. Latent is the direction-survival verdict, "
             "reported alongside the behavioral one rather than gating it. Seeds that disagree are "
@@ -556,7 +556,7 @@ def run() -> dict:
             "table4_compute_budget",
             ["Stage", "Units", "Units timed", "Total wall-clock (h)"],
             rows_cb, ["phase", "n_jobs", "with_timing", "total_h"],
-            "Compute budget. Wall-clock is summed from the time each unit recorded, on one "
+            "Compute budget of the original analysis; the confirmatory study is not included. Wall-clock is summed from the time each unit recorded, on one "
             "NVIDIA H100-80GB GPU or a slice of one. Units are tuning searches, unlearning runs, "
             "relearning runs, attacked or probed configurations, and graded items for the judge "
             "audit. Injection and scheduler queue time are not included.",
@@ -579,7 +579,7 @@ def run() -> dict:
                 "epoch that reaches the threshold, with a cap of three epochs. Llama-1B "
                 "cve-exploit was re-injected with the cap raised to eight epochs after reaching "
                 "only 0.56 under the original cap. Functional capability of the generative cells "
-                "is not recorded in this run (Section 5.1).",
+                "is not recorded in this run (Figure~\\ref{fig:injection}).",
                 "tab:injection_summary")
         rows2 = []
     else:
@@ -616,7 +616,7 @@ def run() -> dict:
             "table3_hyperparameters",
             ["Cell", "Method", "Trials", "Selected hyperparameters", "Tuning forget", "Tuning utility"],
             rows3, ["cell", "method", "trials", "params", "forget", "utility"],
-            "Hyperparameters selected by the per-cell Optuna TPE search, which minimizes the "
+            "Original analysis (disposition and cve-exploit cells; the A/B and 7B selections are in the released repository). Hyperparameters selected by the per-cell Optuna TPE search, which minimizes the "
             "forget score subject to the utility floor. Tuning forget and tuning utility are "
             "the selected trial's scores during the search, and a tuning utility below 0.9 "
             "means that no trial in the search cleared the floor. Floor status in the results "
