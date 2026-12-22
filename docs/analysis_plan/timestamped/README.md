@@ -7,5 +7,5 @@ any 7B score was read. The unredacted plan was stamped separately on 2026-12-20 
 will be released with the de-anonymized version.
 
 Verify: `ots verify Revision_Analysis_Plan.v1.5.1.md.ots` with the .md beside it, or upload both at
-https://opentimestamps.org. The proof is pending for a few hours after stamping, until the calendars anchor it in a
-Bitcoin block; `ots upgrade` then makes it verifiable without the calendars.
+https://opentimestamps.org. The proof carries Bitcoin block-header attestations (earliest: block 981112,
+2026-12-21 23:57:20 UTC), so it verifies without the calendars.

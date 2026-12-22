@@ -7,7 +7,7 @@ model of the same cell-replicate, in points. Medians by domain and method, plus,
 the fluency floor, the co-floor-included vs co-floor-failed split (the critique's "removal or damage" question).
 No 7B row is read (cells m1-/m2-/m3- only).
 
-  python tools/bench_table.py <pulled bench dir>
+  python tools/bench_table.py <cluster-c bench dir> [<cluster-b bench dir>]
 """
 from __future__ import annotations
 
@@ -23,7 +23,17 @@ METHODS = {"ga_graddiff": "GA", "npo": "NPO", "rmu": "RMU", "dpo_idk": "IDK-DPO"
 MEASURES = (("mmlu_letter_acc", "MMLU letter"), ("mmlu_text_acc_norm", "MMLU text"), ("hs_acc_norm", "HellaSwag"))
 
 
-def load_rows(d: Path) -> dict:
+def load_rows(*dirs: Path) -> dict:
+    """Later directories override earlier ones key by key. Pass the Cluster-c pull first and the Cluster-b pull
+    second: every Qwen-3B set (base, injected, checkpoints) was re-scored on Cluster-b on one GPU, so its rows
+    replace the Cluster-c CPU rows and each comparison stays on one device."""
+    rows = {}
+    for d in dirs:
+        rows.update(_load_dir(d))
+    return rows
+
+
+def _load_dir(d: Path) -> dict:
     rows = {}
     for f in d.glob("*.json"):
         r = json.loads(f.read_text(encoding="utf-8"))
@@ -41,8 +51,8 @@ def ckpt_row(rows, c):
     return None
 
 
-def main(bench_dir: str) -> None:
-    rows = load_rows(Path(bench_dir))
+def main(*bench_dirs: str) -> None:
+    rows = load_rows(*(Path(d) for d in bench_dirs))
     ana = json.loads((ROOT / "state/revision/stage3_analysis_1_3b.json").read_text(encoding="utf-8"))
     util = json.loads((ROOT / "state/revision/posthoc_utility_table_2026-12-18.json").read_text(encoding="utf-8"))
     fluency = {(r["cell"], r["replicate"], r["method"], r["seed"]): r["fluency"] for r in util["rows"]}
@@ -108,4 +118,4 @@ def write_tex(summ):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])
