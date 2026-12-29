@@ -1,5 +1,7 @@
 # Tabula Non Rasa: code and aggregate results
 
+[![Tests](https://github.com/Echopraxic/machine-unlearning/actions/workflows/tests.yml/badge.svg)](https://github.com/Echopraxic/machine-unlearning/actions/workflows/tests.yml)
+
 Code, configuration and aggregate metrics for the paper *Tabula Non Rasa: Telling Removal from
 Suppression in LLM Unlearning with a Never-Injected Control*.
 
